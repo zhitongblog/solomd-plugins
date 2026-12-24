@@ -1,0 +1,54 @@
+{
+  "name": "juejin",
+  "displayName": "稀土掘金",
+  "publishUrl": "https://juejin.cn/editor/drafts/new",
+  "loginCheck": {
+    "method": "url_contains",
+    "pattern": "login",
+    "message": "SoloMD + Unzoo: 请先在当前窗口登录稀土掘金，登录成功后将自动继续填充 Markdown 草稿...",
+    "waitSeconds": 180
+  },
+  "imageRequired": false,
+  "steps": [
+    {
+      "name": "wait_title",
+      "action": "wait_for_selector",
+      "selector": "input.title-input",
+      "fallbackSelectors": ["input[placeholder*='输入文章标题']"],
+      "timeoutMs": 15000
+    },
+    {
+      "name": "input_title",
+      "action": "set_input_value",
+      "selector": "input.title-input",
+      "fallbackSelectors": ["input[placeholder*='输入文章标题']"],
+      "field": "title",
+      "maxLength": 100,
+      "waitAfter": 700
+    },
+    {
+      "name": "input_markdown",
+      "action": "set_codemirror_value",
+      "selector": ".CodeMirror",
+      "fallbackSelectors": [".CodeMirror textarea", "[contenteditable='true']"],
+      "field": "markdown",
+      "format": "text",
+      "optional": false,
+      "waitAfter": 1500
+    },
+    {
+      "name": "publish",
+      "action": "click_text",
+      "text": "发布",
+      "elementType": "button",
+      "useRealClick": true,
+      "confirm": true,
+      "waitAfter": 3000
+    }
+  ],
+  "successCheck": {
+    "method": "url_changed",
+    "maxWaitSeconds": 10,
+    "message": "稀土掘金发布弹窗已打开"
+  }
+}

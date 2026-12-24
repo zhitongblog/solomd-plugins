@@ -1,0 +1,48 @@
+{
+  "manifestVersion": 2,
+  "id": "solomd.publisher.fanqie",
+  "name": "番茄小说章节发布器 (Fanqie · Unzoo)",
+  "version": "1.0.0",
+  "author": "SoloMD Official",
+  "description": "集成自 Unzoo fanqie_auto_publisher 实践：通过 Unzoo Browser 自动将当前笔记作为章节填入番茄作家后台并存为草稿。",
+  "category": "publisher",
+  "minAppVersion": "5.6.8",
+  "requiresUnzoo": true,
+  "capabilities": [
+    "doc:read",
+    "frontmatter:read",
+    "frontmatter:write",
+    "unzoo:invoke",
+    "ui:progress",
+    "ui:toast"
+  ],
+  "permissions": {
+    "allowedDomains": ["fanqienovel.com"],
+    "allowedUnzooPlugins": []
+  },
+  "config": {
+    "fields": [
+      {
+        "key": "writerUrl",
+        "label": "番茄作家后台新建章节链接（可选，留空打开作家工作台）",
+        "type": "string",
+        "required": false,
+        "placeholder": "https://fanqienovel.com/main/writer/"
+      }
+    ]
+  },
+  "publishers": [
+    {
+      "id": "fanqie",
+      "name": "番茄小说 (Fanqie)",
+      "description": "Unzoo Flow 驱动 · 章节自动填充与存草稿",
+      "transport": "unzoo-flow",
+      "flowEntry": "flows/fanqie.flow.json",
+      "supportsDraft": true,
+      "supportsUpdate": false,
+      "supportsPlatformImageUpload": false,
+      "contentFormat": "plainText",
+      "publishUrl": "https://fanqienovel.com/main/writer/"
+    }
+  ]
+}

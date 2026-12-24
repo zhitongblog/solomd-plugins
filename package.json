@@ -1,0 +1,12 @@
+{
+  "name": "solomd-plugins",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Official & community plugin repository and marketplace registry for SoloMD v2",
+  "scripts": {
+    "validate": "node sdk/validate.mjs",
+    "build": "node scripts/build-registry.mjs",
+    "check": "node sdk/validate.mjs && node scripts/build-registry.mjs"
+  },
+  "license": "MIT"
+}

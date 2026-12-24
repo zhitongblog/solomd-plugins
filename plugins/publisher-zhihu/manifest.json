@@ -1,0 +1,40 @@
+{
+  "manifestVersion": 2,
+  "id": "solomd.publisher.zhihu",
+  "name": "知乎专栏发布器 (Zhihu · Unzoo)",
+  "version": "1.0.0",
+  "author": "SoloMD Official",
+  "description": "通过 Unzoo Browser 自动填充知乎专栏标题与富文本正文并保存草稿。",
+  "category": "publisher",
+  "minAppVersion": "5.6.8",
+  "requiresUnzoo": true,
+  "capabilities": [
+    "doc:read",
+    "frontmatter:read",
+    "frontmatter:write",
+    "unzoo:invoke",
+    "ui:progress",
+    "ui:toast"
+  ],
+  "permissions": {
+    "allowedDomains": ["zhuanlan.zhihu.com"],
+    "allowedUnzooPlugins": []
+  },
+  "config": {
+    "fields": []
+  },
+  "publishers": [
+    {
+      "id": "zhihu",
+      "name": "知乎专栏 (Zhihu)",
+      "description": "Unzoo Flow 驱动 · 自动填充专栏草稿",
+      "transport": "unzoo-flow",
+      "flowEntry": "flows/zhihu.flow.json",
+      "supportsDraft": true,
+      "supportsUpdate": false,
+      "supportsPlatformImageUpload": false,
+      "contentFormat": "html",
+      "publishUrl": "https://zhuanlan.zhihu.com/write"
+    }
+  ]
+}

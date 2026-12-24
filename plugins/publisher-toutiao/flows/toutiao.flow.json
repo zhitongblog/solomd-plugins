@@ -1,0 +1,80 @@
+{
+  "name": "toutiao",
+  "displayName": "今日头条",
+  "publishUrl": "https://mp.toutiao.com/profile_v4/graphic/publish",
+  "loginCheck": {
+    "method": "url_contains",
+    "pattern": "auth/page/login",
+    "message": "SoloMD + Unzoo: 请先在当前窗口登录头条号，登录成功后将自动继续填充图文草稿...",
+    "waitSeconds": 180
+  },
+  "imageRequired": false,
+  "steps": [
+    {
+      "name": "wait_editor_ready",
+      "action": "wait_for_selector",
+      "selector": "textarea[placeholder*='标题']",
+      "fallbackSelectors": [
+        "input[placeholder*='标题']",
+        ".publish-editor-title-inner textarea",
+        ".ProseMirror"
+      ],
+      "timeoutMs": 15000
+    },
+    {
+      "name": "input_title",
+      "action": "set_input_value",
+      "selector": "textarea[placeholder*='标题']",
+      "fallbackSelectors": [
+        "input[placeholder*='标题']",
+        ".publish-editor-title-inner textarea"
+      ],
+      "field": "title",
+      "maxLength": 30,
+      "waitAfter": 800
+    },
+    {
+      "name": "input_body",
+      "action": "set_contenteditable",
+      "selector": ".ProseMirror",
+      "fallbackSelectors": [
+        "[contenteditable='true']"
+      ],
+      "field": "html",
+      "format": "html",
+      "waitAfter": 1200
+    },
+    {
+      "name": "upload_cover_optional",
+      "action": "upload_file",
+      "selector": "input[type='file'][accept*='image']",
+      "fallbackSelectors": ["input[type='file']"],
+      "optional": true,
+      "waitAfter": 2500
+    },
+    {
+      "name": "save_draft",
+      "action": "click_text",
+      "text": "存草稿",
+      "elementType": "button",
+      "useRealClick": true,
+      "draftOnly": true,
+      "optional": true,
+      "waitAfter": 1500
+    },
+    {
+      "name": "publish",
+      "action": "click_text",
+      "text": "预览并发布",
+      "elementType": "button",
+      "useRealClick": true,
+      "confirm": true,
+      "waitAfter": 3000
+    }
+  ],
+  "successCheck": {
+    "method": "url_changed",
+    "maxWaitSeconds": 10,
+    "message": "今日头条发布流程已触发"
+  }
+}

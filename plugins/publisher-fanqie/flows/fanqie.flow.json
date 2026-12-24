@@ -1,0 +1,74 @@
+{
+  "name": "fanqie",
+  "displayName": "番茄小说",
+  "publishUrl": "https://fanqienovel.com/main/writer/",
+  "publishUrlConfigKey": "writerUrl",
+  "loginCheck": {
+    "method": "url_contains",
+    "pattern": "login",
+    "message": "SoloMD + Unzoo: 请先在当前窗口登录番茄作家后台，登录成功后将自动继续...",
+    "waitSeconds": 180
+  },
+  "imageRequired": false,
+  "steps": [
+    {
+      "name": "wait_chapter_editor",
+      "action": "wait_for_selector",
+      "selector": "input[placeholder*='章节名称']",
+      "fallbackSelectors": [
+        "input[placeholder*='标题']",
+        ".serial-editor-title input",
+        "[contenteditable='true']"
+      ],
+      "timeoutMs": 15000
+    },
+    {
+      "name": "input_chapter_title",
+      "action": "set_input_value",
+      "selector": "input[placeholder*='章节名称']",
+      "fallbackSelectors": [
+        "input[placeholder*='标题']",
+        ".serial-editor-title input"
+      ],
+      "field": "title",
+      "maxLength": 40,
+      "waitAfter": 600
+    },
+    {
+      "name": "input_chapter_content",
+      "action": "set_contenteditable",
+      "selector": ".ProseMirror",
+      "fallbackSelectors": [
+        "[contenteditable='true']",
+        "textarea"
+      ],
+      "field": "plainText",
+      "format": "html_paragraphs",
+      "waitAfter": 1200
+    },
+    {
+      "name": "save_draft",
+      "action": "click_text",
+      "text": "存草稿",
+      "elementType": "button",
+      "useRealClick": true,
+      "draftOnly": true,
+      "optional": true,
+      "waitAfter": 1500
+    },
+    {
+      "name": "publish_chapter",
+      "action": "click_text",
+      "text": "下一步",
+      "elementType": "button",
+      "useRealClick": true,
+      "confirm": true,
+      "waitAfter": 2500
+    }
+  ],
+  "successCheck": {
+    "method": "url_changed",
+    "maxWaitSeconds": 10,
+    "message": "番茄小说章节发布步骤完成"
+  }
+}

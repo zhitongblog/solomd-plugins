@@ -1,0 +1,105 @@
+{
+  "name": "xiaohongshu",
+  "displayName": "小红书",
+  "publishUrl": "https://creator.xiaohongshu.com/publish/publish?source=official",
+  "loginCheck": {
+    "method": "url_contains",
+    "pattern": "login",
+    "message": "SoloMD + Unzoo: 请先在当前窗口登录小红书创作者后台，登录成功后将自动继续填充图文...",
+    "waitSeconds": 180
+  },
+  "imageRequired": true,
+  "steps": [
+    {
+      "name": "switch_to_image_text_tab",
+      "action": "click_text",
+      "text": "上传图文",
+      "optional": true,
+      "waitAfter": 1000
+    },
+    {
+      "name": "wait_upload_input",
+      "action": "wait_for_selector",
+      "selector": "input.upload-input",
+      "fallbackSelectors": [
+        "input[type='file'][accept*='.jpg']",
+        "input[type='file'][accept*='.png']",
+        "input[type='file']"
+      ],
+      "timeoutMs": 12000
+    },
+    {
+      "name": "upload_images",
+      "action": "upload_file",
+      "selector": "input.upload-input",
+      "fallbackSelectors": [
+        "input[type='file'][accept*='.jpg']",
+        "input[type='file'][accept*='.png']",
+        "input[type='file']"
+      ],
+      "waitAfter": 3000
+    },
+    {
+      "name": "wait_title_input",
+      "action": "wait_for_selector",
+      "selector": "input.d-text",
+      "fallbackSelectors": [
+        "input[placeholder*='标题']",
+        "#title-input"
+      ],
+      "timeoutMs": 12000
+    },
+    {
+      "name": "input_title",
+      "action": "set_input_value",
+      "selector": "input.d-text",
+      "fallbackSelectors": [
+        "input[placeholder*='标题']",
+        "#title-input"
+      ],
+      "field": "title",
+      "maxLength": 20,
+      "waitAfter": 600
+    },
+    {
+      "name": "input_content",
+      "action": "set_contenteditable",
+      "selector": ".tiptap.ProseMirror",
+      "fallbackSelectors": [
+        "[contenteditable='true']",
+        ".ql-editor",
+        "#post-content"
+      ],
+      "field": "plainText",
+      "maxLength": 1000,
+      "format": "html_paragraphs",
+      "waitAfter": 1000
+    },
+    {
+      "name": "save_draft",
+      "action": "click_text",
+      "text": "暂存离开",
+      "elementType": "button",
+      "useRealClick": true,
+      "draftOnly": true,
+      "optional": true,
+      "waitAfter": 1500
+    },
+    {
+      "name": "publish",
+      "action": "click_text",
+      "text": "发布",
+      "excludeText": ["定时发布", "暂存"],
+      "elementType": "button",
+      "useRealClick": true,
+      "confirm": true,
+      "waitAfter": 3000
+    }
+  ],
+  "successCheck": {
+    "method": "url_contains",
+    "pattern": "published=true",
+    "maxWaitSeconds": 10,
+    "message": "小红书笔记发布成功"
+  }
+}

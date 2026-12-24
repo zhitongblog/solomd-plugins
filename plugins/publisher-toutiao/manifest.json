@@ -1,0 +1,41 @@
+{
+  "manifestVersion": 2,
+  "id": "solomd.publisher.toutiao",
+  "name": "今日头条发布器 (Toutiao · Unzoo)",
+  "version": "1.0.0",
+  "author": "SoloMD Official",
+  "description": "通过 Unzoo Browser 自动填充头条号图文文章：复用浏览器真实登录态、Human Mode 填写标题与富文本正文、默认保存草稿箱，平台改版只需更新 flow JSON。",
+  "category": "publisher",
+  "minAppVersion": "5.6.8",
+  "requiresUnzoo": true,
+  "capabilities": [
+    "doc:read",
+    "frontmatter:read",
+    "frontmatter:write",
+    "assets:read",
+    "unzoo:invoke",
+    "ui:progress",
+    "ui:toast"
+  ],
+  "permissions": {
+    "allowedDomains": ["mp.toutiao.com"],
+    "allowedUnzooPlugins": []
+  },
+  "config": {
+    "fields": []
+  },
+  "publishers": [
+    {
+      "id": "toutiao",
+      "name": "今日头条 (Toutiao)",
+      "description": "Unzoo Flow 驱动 · 自动填表并存草稿箱",
+      "transport": "unzoo-flow",
+      "flowEntry": "flows/toutiao.flow.json",
+      "supportsDraft": true,
+      "supportsUpdate": false,
+      "supportsPlatformImageUpload": true,
+      "contentFormat": "html",
+      "publishUrl": "https://mp.toutiao.com/profile_v4/graphic/publish"
+    }
+  ]
+}

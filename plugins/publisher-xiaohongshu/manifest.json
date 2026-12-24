@@ -1,0 +1,42 @@
+{
+  "manifestVersion": 2,
+  "id": "solomd.publisher.xiaohongshu",
+  "name": "小红书发布器 (Xiaohongshu · Unzoo)",
+  "version": "1.0.0",
+  "author": "SoloMD Official",
+  "description": "集成 Unzoo Browser 现有 xiaohongshu-publisher 插件与配置驱动流程：自动检测登录态、直传本地多图至小红书官方图床、Human Mode 填充标题/正文并支持草稿预览防风控。",
+  "category": "publisher",
+  "minAppVersion": "5.6.8",
+  "requiresUnzoo": true,
+  "capabilities": [
+    "doc:read",
+    "frontmatter:read",
+    "frontmatter:write",
+    "assets:read",
+    "unzoo:invoke",
+    "ui:progress",
+    "ui:toast"
+  ],
+  "permissions": {
+    "allowedDomains": ["creator.xiaohongshu.com"],
+    "allowedUnzooPlugins": ["xiaohongshu-publisher"]
+  },
+  "config": {
+    "fields": []
+  },
+  "publishers": [
+    {
+      "id": "xiaohongshu",
+      "name": "小红书 (Xiaohongshu)",
+      "description": "Unzoo 驱动 · 优先委托 xiaohongshu-publisher 插件，未装则自动走内置 Flow",
+      "transport": "unzoo-plugin",
+      "unzooPluginId": "xiaohongshu-publisher",
+      "flowEntry": "flows/xiaohongshu.flow.json",
+      "supportsDraft": true,
+      "supportsUpdate": false,
+      "supportsPlatformImageUpload": true,
+      "contentFormat": "plainText",
+      "publishUrl": "https://creator.xiaohongshu.com/publish/publish?source=official"
+    }
+  ]
+}

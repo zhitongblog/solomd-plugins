@@ -1,0 +1,64 @@
+{
+  "manifestVersion": 2,
+  "id": "solomd.publisher.wechat-mp",
+  "name": "微信公众号草稿箱 (WeChat MP)",
+  "version": "1.0.0",
+  "author": "SoloMD Official",
+  "description": "通过微信公众平台官方 API 自动上传封面图与正文图片，并将富文本排版推送至公众号草稿箱（需在微信后台配置 IP 白名单）。",
+  "category": "publisher",
+  "minAppVersion": "5.6.8",
+  "requiresUnzoo": false,
+  "capabilities": [
+    "doc:read",
+    "frontmatter:read",
+    "frontmatter:write",
+    "assets:read",
+    "http:request",
+    "secrets:inject",
+    "ui:progress",
+    "ui:toast"
+  ],
+  "permissions": {
+    "allowedDomains": ["api.weixin.qq.com"],
+    "allowedUnzooPlugins": []
+  },
+  "config": {
+    "fields": [
+      {
+        "key": "appId",
+        "label": "公众号 AppID",
+        "type": "string",
+        "required": true,
+        "placeholder": "wx1234567890abcdef"
+      },
+      {
+        "key": "appSecret",
+        "label": "公众号 AppSecret",
+        "type": "secret",
+        "required": true,
+        "placeholder": "加密存入系统钥匙串"
+      },
+      {
+        "key": "author",
+        "label": "默认作者名（可选）",
+        "type": "string",
+        "required": false,
+        "placeholder": "SoloMD"
+      }
+    ]
+  },
+  "publishers": [
+    {
+      "id": "wechat_mp",
+      "name": "微信公众号草稿箱",
+      "description": "官方草稿箱 API · 自动上传封面与正文图片",
+      "transport": "openapi",
+      "supportsDraft": true,
+      "supportsUpdate": false,
+      "supportsPlatformImageUpload": true,
+      "contentFormat": "html",
+      "entry": "main.js",
+      "publishUrl": "https://mp.weixin.qq.com/"
+    }
+  ]
+}

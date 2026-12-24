@@ -1,0 +1,71 @@
+{
+  "manifestVersion": 2,
+  "id": "solomd.publisher.cnblogs",
+  "name": "博客园发布器 (CNBlogs)",
+  "version": "1.0.0",
+  "author": "SoloMD Official",
+  "description": "通过博客园官方 MetaWeblog API 一键发布文章：自动将本地图片上传至博客园官方图床并替换副本链接，支持草稿箱模式与二次更新已有文章。",
+  "category": "publisher",
+  "minAppVersion": "5.6.8",
+  "requiresUnzoo": false,
+  "capabilities": [
+    "doc:read",
+    "frontmatter:read",
+    "frontmatter:write",
+    "assets:read",
+    "http:request",
+    "secrets:inject",
+    "ui:progress",
+    "ui:toast"
+  ],
+  "permissions": {
+    "allowedDomains": ["rpc.cnblogs.com"],
+    "allowedUnzooPlugins": []
+  },
+  "config": {
+    "fields": [
+      {
+        "key": "blogApp",
+        "label": "博客地址名 (BlogApp，如 https://www.cnblogs.com/xxx 中的 xxx)",
+        "type": "string",
+        "required": true,
+        "placeholder": "your-blog-app"
+      },
+      {
+        "key": "username",
+        "label": "博客园 MetaWeblog 登录用户名",
+        "type": "string",
+        "required": true,
+        "placeholder": "your-username"
+      },
+      {
+        "key": "accessToken",
+        "label": "MetaWeblog 访问令牌（博客园后台 → 设置 → 底部 MetaWeblog 访问令牌）",
+        "type": "secret",
+        "required": true,
+        "placeholder": "粘贴访问令牌（加密存入系统钥匙串）"
+      },
+      {
+        "key": "category",
+        "label": "默认随笔分类（可选，默认加入 [Markdown] 标签）",
+        "type": "string",
+        "required": false,
+        "placeholder": "技术随笔"
+      }
+    ]
+  },
+  "publishers": [
+    {
+      "id": "cnblogs",
+      "name": "博客园 (CNBlogs)",
+      "description": "官方 MetaWeblog API · 自动传图到博客园图床 · 支持草稿与更新",
+      "transport": "openapi",
+      "supportsDraft": true,
+      "supportsUpdate": true,
+      "supportsPlatformImageUpload": true,
+      "contentFormat": "markdown",
+      "entry": "main.js",
+      "publishUrl": "https://i.cnblogs.com/posts"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+name: Build & Publish SoloMD Plugins
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate all plugin manifests & flows
+        run: node sdk/validate.mjs
+      - name: Build .solomd-plugin archives & registry.json
+        env:
+          PUBLIC_BASE_URL: https://plugins.solomd.app
+        run: node scripts/build-registry.mjs
+      - name: Upload built registry artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: solomd-plugins-dist
+          path: dist/

@@ -1,0 +1,54 @@
+{
+  "name": "zhihu",
+  "displayName": "知乎专栏",
+  "publishUrl": "https://zhuanlan.zhihu.com/write",
+  "loginCheck": {
+    "method": "url_contains",
+    "pattern": "signin",
+    "message": "SoloMD + Unzoo: 请先在当前窗口登录知乎账号，登录成功后将自动继续填充专栏草稿...",
+    "waitSeconds": 180
+  },
+  "imageRequired": false,
+  "steps": [
+    {
+      "name": "wait_title",
+      "action": "wait_for_selector",
+      "selector": "textarea[placeholder*='请输入标题']",
+      "fallbackSelectors": [".WriteIndex-titleInput textarea", "textarea"],
+      "timeoutMs": 15000
+    },
+    {
+      "name": "input_title",
+      "action": "set_input_value",
+      "selector": "textarea[placeholder*='请输入标题']",
+      "fallbackSelectors": [".WriteIndex-titleInput textarea"],
+      "field": "title",
+      "maxLength": 100,
+      "waitAfter": 700
+    },
+    {
+      "name": "input_body",
+      "action": "set_contenteditable",
+      "selector": ".public-DraftEditor-content",
+      "fallbackSelectors": ["[contenteditable='true']"],
+      "field": "html",
+      "format": "html",
+      "waitAfter": 1500
+    },
+    {
+      "name": "publish",
+      "action": "click_text",
+      "text": "发布",
+      "elementType": "button",
+      "useRealClick": true,
+      "confirm": true,
+      "waitAfter": 3000
+    }
+  ],
+  "successCheck": {
+    "method": "url_contains",
+    "pattern": "/p/",
+    "maxWaitSeconds": 10,
+    "message": "知乎专栏文章已发布"
+  }
+}

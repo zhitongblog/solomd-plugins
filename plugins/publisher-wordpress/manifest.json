@@ -1,0 +1,57 @@
+{
+  "manifestVersion": 2,
+  "id": "solomd.publisher.wordpress",
+  "name": "WordPress 发布器 (WP REST v2)",
+  "version": "1.0.0",
+  "author": "SoloMD Official",
+  "description": "通过 WordPress REST API v2 + Application Password 自动上传本地图片至媒体库并创建/更新草稿或正式文章。",
+  "category": "publisher",
+  "minAppVersion": "5.6.8",
+  "requiresUnzoo": false,
+  "capabilities": [
+    "doc:read",
+    "frontmatter:read",
+    "frontmatter:write",
+    "assets:read",
+    "http:request",
+    "secrets:inject",
+    "ui:progress",
+    "ui:toast"
+  ],
+  "permissions": {
+    "allowedDomains": ["*.wordpress.com"],
+    "allowedUnzooPlugins": []
+  },
+  "config": {
+    "fields": [
+      {
+        "key": "siteUrl",
+        "label": "WordPress 站点地址（自建域名请在 manifest.json 的 allowedDomains 添加域名）",
+        "type": "string",
+        "required": true,
+        "placeholder": "https://myblog.wordpress.com"
+      },
+      {
+        "key": "basicAuthB64",
+        "label": "Base64(用户名:应用密码)",
+        "type": "secret",
+        "required": true,
+        "placeholder": "echo -n 'user:xxxx xxxx' | base64"
+      }
+    ]
+  },
+  "publishers": [
+    {
+      "id": "wordpress",
+      "name": "WordPress",
+      "description": "WP REST API v2 · 媒体库传图 · 草稿与更新",
+      "transport": "openapi",
+      "supportsDraft": true,
+      "supportsUpdate": true,
+      "supportsPlatformImageUpload": true,
+      "contentFormat": "html",
+      "entry": "main.js",
+      "publishUrl": "https://wordpress.com/posts"
+    }
+  ]
+}

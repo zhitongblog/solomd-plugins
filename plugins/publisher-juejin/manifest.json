@@ -1,0 +1,40 @@
+{
+  "manifestVersion": 2,
+  "id": "solomd.publisher.juejin",
+  "name": "稀土掘金发布器 (Juejin · Unzoo)",
+  "version": "1.0.0",
+  "author": "SoloMD Official",
+  "description": "通过 Unzoo Browser 自动填充稀土掘金 Markdown 编辑器并保存草稿。",
+  "category": "publisher",
+  "minAppVersion": "5.6.8",
+  "requiresUnzoo": true,
+  "capabilities": [
+    "doc:read",
+    "frontmatter:read",
+    "frontmatter:write",
+    "unzoo:invoke",
+    "ui:progress",
+    "ui:toast"
+  ],
+  "permissions": {
+    "allowedDomains": ["juejin.cn"],
+    "allowedUnzooPlugins": []
+  },
+  "config": {
+    "fields": []
+  },
+  "publishers": [
+    {
+      "id": "juejin",
+      "name": "稀土掘金 (Juejin)",
+      "description": "Unzoo Flow 驱动 · 自动填充 Markdown 草稿",
+      "transport": "unzoo-flow",
+      "flowEntry": "flows/juejin.flow.json",
+      "supportsDraft": true,
+      "supportsUpdate": false,
+      "supportsPlatformImageUpload": false,
+      "contentFormat": "markdown",
+      "publishUrl": "https://juejin.cn/editor/drafts/new"
+    }
+  ]
+}
