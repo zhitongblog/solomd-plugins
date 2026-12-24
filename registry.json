@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-24T01:20:25.669Z",
+  "updatedAt": "2026-12-24T01:51:16.502Z",
   "plugins": [
     {
       "id": "solomd.publisher.cnblogs",
@@ -23,7 +23,7 @@
       "allowedDomains": [
         "rpc.cnblogs.com"
       ],
-      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.cnblogs-1.0.0.solomd-plugin",
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.cnblogs-1.0.0.solomd-plugin",
       "sha256": "b33c7b8ec62da3c96f2e822c9c8ce3259f0cfd2e250ef9dfb94276c662abd02f",
       "minAppVersion": "5.6.8"
     },
@@ -46,7 +46,7 @@
       "allowedDomains": [
         "fanqienovel.com"
       ],
-      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.fanqie-1.0.0.solomd-plugin",
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.fanqie-1.0.0.solomd-plugin",
       "sha256": "8295200299dd0a14f6e93f38a3a53d8d5aa7064c534f87236d929171de3a753a",
       "minAppVersion": "5.6.8"
     },
@@ -69,7 +69,7 @@
       "allowedDomains": [
         "juejin.cn"
       ],
-      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.juejin-1.0.0.solomd-plugin",
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.juejin-1.0.0.solomd-plugin",
       "sha256": "a9c6b5cf90f63d0ce0041d68fbcb7e950acb12e780c55ff967f7de4584292e4c",
       "minAppVersion": "5.6.8"
     },
@@ -93,7 +93,7 @@
       "allowedDomains": [
         "mp.toutiao.com"
       ],
-      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.toutiao-1.0.0.solomd-plugin",
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.toutiao-1.0.0.solomd-plugin",
       "sha256": "d1e88004d1e7641f267e81e8424f28def69d7a88a7072cc240086ac7bb746756",
       "minAppVersion": "5.6.8"
     },
@@ -118,7 +118,7 @@
       "allowedDomains": [
         "api.weixin.qq.com"
       ],
-      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.wechat-mp-1.0.0.solomd-plugin",
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.wechat-mp-1.0.0.solomd-plugin",
       "sha256": "854f79e0d6f1e7b280cde16ac4e7ae473d9544199d90770174d87edd8b141373",
       "minAppVersion": "5.6.8"
     },
@@ -143,7 +143,7 @@
       "allowedDomains": [
         "*.wordpress.com"
       ],
-      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.wordpress-1.0.0.solomd-plugin",
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.wordpress-1.0.0.solomd-plugin",
       "sha256": "ce772a54c6e3ca1152eed7938dc547333611266795ec97576195d11feaa5534a",
       "minAppVersion": "5.6.8"
     },
@@ -167,7 +167,7 @@
       "allowedDomains": [
         "creator.xiaohongshu.com"
       ],
-      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.xiaohongshu-1.0.0.solomd-plugin",
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.xiaohongshu-1.0.0.solomd-plugin",
       "sha256": "101600a624c3039b451319418e0ae0b6e715fc8f2d954cb9e2b831e2ffa89256",
       "minAppVersion": "5.6.8"
     },
@@ -190,7 +190,7 @@
       "allowedDomains": [
         "zhuanlan.zhihu.com"
       ],
-      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.zhihu-1.0.0.solomd-plugin",
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.zhihu-1.0.0.solomd-plugin",
       "sha256": "604ab665c4cea9bfcbb17b92ed0a45ec8f7520743e4339524c112b2cf9688c7e",
       "minAppVersion": "5.6.8"
     }
