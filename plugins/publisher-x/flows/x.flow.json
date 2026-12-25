@@ -1,0 +1,53 @@
+{
+  "name": "x",
+  "displayName": "X (Twitter)",
+  "publishUrl": "https://x.com/compose/post",
+  "loginCheck": {
+    "method": "url_contains",
+    "pattern": "login",
+    "message": "SoloMD + Unzoo: Please sign in to X (Twitter) in this window — SoloMD will automatically fill your post once signed in...",
+    "waitSeconds": 180
+  },
+  "imageRequired": false,
+  "steps": [
+    {
+      "name": "wait_composer",
+      "action": "wait_for_selector",
+      "selector": "[data-testid='tweetTextarea_0']",
+      "fallbackSelectors": ["[role='textbox'][contenteditable='true']"],
+      "timeoutMs": 15000
+    },
+    {
+      "name": "upload_images",
+      "action": "upload_file",
+      "selector": "input[data-testid='fileInput']",
+      "fallbackSelectors": ["input[type='file'][accept*='image']"],
+      "optional": true,
+      "waitAfter": 2500
+    },
+    {
+      "name": "input_post",
+      "action": "set_contenteditable",
+      "selector": "[data-testid='tweetTextarea_0']",
+      "fallbackSelectors": ["[role='textbox'][contenteditable='true']"],
+      "field": "plainText",
+      "format": "text",
+      "maxLength": 4000,
+      "waitAfter": 1000
+    },
+    {
+      "name": "publish",
+      "action": "click_selector",
+      "selector": "[data-testid='tweetButton']",
+      "fallbackSelectors": ["[data-testid='tweetButtonInline']"],
+      "useRealClick": true,
+      "confirm": true,
+      "waitAfter": 3000
+    }
+  ],
+  "successCheck": {
+    "method": "url_changed",
+    "maxWaitSeconds": 8,
+    "message": "X post ready for review in Unzoo Browser"
+  }
+}

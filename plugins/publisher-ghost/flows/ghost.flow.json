@@ -1,0 +1,45 @@
+{
+  "name": "ghost",
+  "displayName": "Ghost",
+  "publishUrl": "https://demo.ghost.io/ghost/#/editor/post",
+  "publishUrlConfigKey": "adminEditorUrl",
+  "loginCheck": {
+    "method": "url_contains",
+    "pattern": "signin",
+    "message": "SoloMD + Unzoo: Please sign in to Ghost Admin in this window — draft filling will resume automatically...",
+    "waitSeconds": 180
+  },
+  "imageRequired": false,
+  "steps": [
+    {
+      "name": "wait_title",
+      "action": "wait_for_selector",
+      "selector": "textarea.gh-editor-title",
+      "fallbackSelectors": ["[data-test-editor-title-input]", "textarea[placeholder*='Post title']"],
+      "timeoutMs": 15000
+    },
+    {
+      "name": "input_title",
+      "action": "set_input_value",
+      "selector": "textarea.gh-editor-title",
+      "fallbackSelectors": ["[data-test-editor-title-input]", "textarea[placeholder*='Post title']"],
+      "field": "title",
+      "maxLength": 255,
+      "waitAfter": 700
+    },
+    {
+      "name": "input_body",
+      "action": "set_contenteditable",
+      "selector": "[data-lexical-editor='true']",
+      "fallbackSelectors": [".kg-prose [contenteditable='true']", ".koenig-editor__editor"],
+      "field": "html",
+      "format": "html",
+      "waitAfter": 1500
+    }
+  ],
+  "successCheck": {
+    "method": "url_changed",
+    "maxWaitSeconds": 6,
+    "message": "Ghost draft saved — review settings and publish in Ghost Admin"
+  }
+}

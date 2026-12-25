@@ -1,7 +1,32 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-25T01:08:23.406Z",
+  "updatedAt": "2026-12-25T07:34:26.382Z",
   "plugins": [
+    {
+      "id": "solomd.publisher.bluesky",
+      "name": "Bluesky 发布器 (AT Protocol Thread)",
+      "version": "1.0.0",
+      "author": "SoloMD Official",
+      "description": "Auto-split Markdown notes into numbered Bluesky threads with up to 4 local image uploads via official AT Protocol (App Password stored in OS Keychain).",
+      "category": "publisher",
+      "requiresUnzoo": false,
+      "capabilities": [
+        "doc:read",
+        "frontmatter:read",
+        "frontmatter:write",
+        "assets:read",
+        "http:request",
+        "secrets:inject",
+        "ui:progress",
+        "ui:toast"
+      ],
+      "allowedDomains": [
+        "bsky.social"
+      ],
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.bluesky-1.0.0.solomd-plugin",
+      "sha256": "8f5eb4c82a35de59a369a3493dbb654189b258c36625d052541eb01259b7878a",
+      "minAppVersion": "5.7.0"
+    },
     {
       "id": "solomd.publisher.cnblogs",
       "name": "博客园发布器 (CNBlogs)",
@@ -28,6 +53,30 @@
       "minAppVersion": "5.6.8"
     },
     {
+      "id": "solomd.publisher.devto",
+      "name": "Dev.to 发布器 (Forem API)",
+      "version": "1.0.0",
+      "author": "SoloMD Official",
+      "description": "Publish or save Markdown drafts directly to Dev.to via the official Forem REST API (supports tags, canonical URL, series, and updating existing articles).",
+      "category": "publisher",
+      "requiresUnzoo": false,
+      "capabilities": [
+        "doc:read",
+        "frontmatter:read",
+        "frontmatter:write",
+        "http:request",
+        "secrets:inject",
+        "ui:progress",
+        "ui:toast"
+      ],
+      "allowedDomains": [
+        "dev.to"
+      ],
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.devto-1.0.0.solomd-plugin",
+      "sha256": "346d5aa92413b8bc55977752971343fe464e964e046ac81e55ec68818adb39c4",
+      "minAppVersion": "5.7.0"
+    },
+    {
       "id": "solomd.publisher.fanqie",
       "name": "番茄小说章节发布器 (Fanqie · Unzoo)",
       "version": "1.0.0",
@@ -51,6 +100,76 @@
       "minAppVersion": "5.6.8"
     },
     {
+      "id": "solomd.publisher.ghost",
+      "name": "Ghost 发布器 (Unzoo Draft)",
+      "version": "1.0.0",
+      "author": "SoloMD Official",
+      "description": "Auto-fill Ghost(Pro) post Title and rich HTML body into Ghost's Koenig/Lexical draft editor via Unzoo Browser (draft-first, zero Admin JWT expiry hassle).",
+      "category": "publisher",
+      "requiresUnzoo": true,
+      "capabilities": [
+        "doc:read",
+        "frontmatter:read",
+        "frontmatter:write",
+        "unzoo:invoke",
+        "ui:progress",
+        "ui:toast"
+      ],
+      "allowedDomains": [
+        "*.ghost.io"
+      ],
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.ghost-1.0.0.solomd-plugin",
+      "sha256": "853ffa56d64a39c616ddede5a9299b7417a5115f35943aea5b8a370858e6e308",
+      "minAppVersion": "5.7.0"
+    },
+    {
+      "id": "solomd.publisher.hackernews",
+      "name": "Hacker News 提交助手 (Unzoo Pre-Fill)",
+      "version": "1.0.0",
+      "author": "SoloMD Official",
+      "description": "Pre-fill a compliant Show HN / Ask HN submission (strict 80-char title cap + clean plain text) on news.ycombinator.com/submit. Strictly manual-submit only to respect HN community rules.",
+      "category": "publisher",
+      "requiresUnzoo": true,
+      "capabilities": [
+        "doc:read",
+        "frontmatter:read",
+        "frontmatter:write",
+        "unzoo:invoke",
+        "ui:progress",
+        "ui:toast"
+      ],
+      "allowedDomains": [
+        "news.ycombinator.com"
+      ],
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.hackernews-1.0.0.solomd-plugin",
+      "sha256": "22866f771cb8ba6cf4e408da45a0d0cb7036e902fdc57704533e0f7a949e5652",
+      "minAppVersion": "5.7.0"
+    },
+    {
+      "id": "solomd.publisher.hashnode",
+      "name": "Hashnode 发布器 (GraphQL API)",
+      "version": "1.0.0",
+      "author": "SoloMD Official",
+      "description": "Create drafts or publish/update native Markdown articles on Hashnode via the official GraphQL API.",
+      "category": "publisher",
+      "requiresUnzoo": false,
+      "capabilities": [
+        "doc:read",
+        "frontmatter:read",
+        "frontmatter:write",
+        "http:request",
+        "secrets:inject",
+        "ui:progress",
+        "ui:toast"
+      ],
+      "allowedDomains": [
+        "gql.hashnode.com"
+      ],
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.hashnode-1.0.0.solomd-plugin",
+      "sha256": "599262902fee554a9daa0fb166ca66623c67e3ea5fd8c7923863759678ac05ff",
+      "minAppVersion": "5.7.0"
+    },
+    {
       "id": "solomd.publisher.juejin",
       "name": "稀土掘金发布器 (Juejin · Unzoo)",
       "version": "1.0.0",
@@ -72,6 +191,110 @@
       "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.juejin-1.0.0.solomd-plugin",
       "sha256": "a9c6b5cf90f63d0ce0041d68fbcb7e950acb12e780c55ff967f7de4584292e4c",
       "minAppVersion": "5.6.8"
+    },
+    {
+      "id": "solomd.publisher.mastodon",
+      "name": "Mastodon 发布器 (REST API Thread)",
+      "version": "1.0.0",
+      "author": "SoloMD Official",
+      "description": "Publish Markdown notes as threaded Mastodon posts with local image uploads across major Mastodon instances (Draft mode posts privately as direct/self-only).",
+      "category": "publisher",
+      "requiresUnzoo": false,
+      "capabilities": [
+        "doc:read",
+        "frontmatter:read",
+        "frontmatter:write",
+        "assets:read",
+        "http:request",
+        "secrets:inject",
+        "ui:progress",
+        "ui:toast"
+      ],
+      "allowedDomains": [
+        "mastodon.social",
+        "fosstodon.org",
+        "hachyderm.io",
+        "infosec.exchange",
+        "mas.to",
+        "mstdn.social",
+        "techhub.social",
+        "mastodon.online"
+      ],
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.mastodon-1.0.0.solomd-plugin",
+      "sha256": "d364d64b8f3a791fbe20104a60030485e2f8a58f92f77a3f5446a7920346f0cb",
+      "minAppVersion": "5.7.0"
+    },
+    {
+      "id": "solomd.publisher.medium",
+      "name": "Medium 发布器 (Unzoo Draft)",
+      "version": "1.0.0",
+      "author": "SoloMD Official",
+      "description": "Auto-fill Medium story Title and rich HTML body into a saved Medium Draft via Unzoo Browser (works even without legacy Medium API tokens).",
+      "category": "publisher",
+      "requiresUnzoo": true,
+      "capabilities": [
+        "doc:read",
+        "frontmatter:read",
+        "frontmatter:write",
+        "unzoo:invoke",
+        "ui:progress",
+        "ui:toast"
+      ],
+      "allowedDomains": [
+        "medium.com"
+      ],
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.medium-1.0.0.solomd-plugin",
+      "sha256": "6e72dd72fcaae8329722611a43bd5f9ba7c28574153ac3a80da1d84e981eadf7",
+      "minAppVersion": "5.7.0"
+    },
+    {
+      "id": "solomd.publisher.reddit",
+      "name": "Reddit 发布器 (Unzoo Pre-Fill)",
+      "version": "1.0.0",
+      "author": "SoloMD Official",
+      "description": "Pre-fill Reddit post Title and Markdown body into your target subreddit composer via Unzoo Browser. Always stops before Submit so you can choose flair and follow subreddit rules.",
+      "category": "publisher",
+      "requiresUnzoo": true,
+      "capabilities": [
+        "doc:read",
+        "frontmatter:read",
+        "frontmatter:write",
+        "unzoo:invoke",
+        "ui:progress",
+        "ui:toast"
+      ],
+      "allowedDomains": [
+        "www.reddit.com",
+        "reddit.com",
+        "old.reddit.com"
+      ],
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.reddit-1.0.0.solomd-plugin",
+      "sha256": "5302712622db1cd6f218574cebf5146f75eee6d2981dcfdb5727fe8b78d0745a",
+      "minAppVersion": "5.7.0"
+    },
+    {
+      "id": "solomd.publisher.substack",
+      "name": "Substack 发布器 (Unzoo Draft)",
+      "version": "1.0.0",
+      "author": "SoloMD Official",
+      "description": "Auto-fill Substack newsletter Title, Subtitle, and rich HTML body into a saved Substack Draft via Unzoo Browser (never auto-publishes).",
+      "category": "publisher",
+      "requiresUnzoo": true,
+      "capabilities": [
+        "doc:read",
+        "frontmatter:read",
+        "frontmatter:write",
+        "unzoo:invoke",
+        "ui:progress",
+        "ui:toast"
+      ],
+      "allowedDomains": [
+        "substack.com",
+        "*.substack.com"
+      ],
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.substack-1.0.0.solomd-plugin",
+      "sha256": "cf560448cd75113821bdb43abc598df4e30735b97d54872001f287efc95a1ac4",
+      "minAppVersion": "5.7.0"
     },
     {
       "id": "solomd.publisher.toutiao",
@@ -146,6 +369,31 @@
       "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.wordpress-1.0.0.solomd-plugin",
       "sha256": "ce772a54c6e3ca1152eed7938dc547333611266795ec97576195d11feaa5534a",
       "minAppVersion": "5.6.8"
+    },
+    {
+      "id": "solomd.publisher.x",
+      "name": "X / Twitter 发布器 (Unzoo)",
+      "version": "1.0.0",
+      "author": "SoloMD Official",
+      "description": "Pre-fill X (Twitter) posts with local image uploads via Unzoo Browser using your real session (draft mode stops before posting; falls back to clipboard when Unzoo is off).",
+      "category": "publisher",
+      "requiresUnzoo": true,
+      "capabilities": [
+        "doc:read",
+        "frontmatter:read",
+        "frontmatter:write",
+        "assets:read",
+        "unzoo:invoke",
+        "ui:progress",
+        "ui:toast"
+      ],
+      "allowedDomains": [
+        "x.com",
+        "twitter.com"
+      ],
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.x-1.0.0.solomd-plugin",
+      "sha256": "d0b7fd5ee07ed87e16efb2c0a01ca8ab3e643a84fbe6f7e0d75c2ce041da25d9",
+      "minAppVersion": "5.7.0"
     },
     {
       "id": "solomd.publisher.xiaohongshu",

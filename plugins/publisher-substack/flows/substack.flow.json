@@ -1,0 +1,56 @@
+{
+  "name": "substack",
+  "displayName": "Substack",
+  "publishUrl": "https://substack.com/publish/post",
+  "publishUrlConfigKey": "publicationEditorUrl",
+  "loginCheck": {
+    "method": "url_contains",
+    "pattern": "sign-in",
+    "message": "SoloMD + Unzoo: Please sign in to Substack in this window — draft filling will resume automatically...",
+    "waitSeconds": 180
+  },
+  "imageRequired": false,
+  "steps": [
+    {
+      "name": "wait_editor",
+      "action": "wait_for_selector",
+      "selector": "textarea[placeholder*='Title']",
+      "fallbackSelectors": ["textarea.page-title", "[data-testid='post-title']", ".ProseMirror"],
+      "timeoutMs": 15000
+    },
+    {
+      "name": "input_title",
+      "action": "set_input_value",
+      "selector": "textarea[placeholder*='Title']",
+      "fallbackSelectors": ["textarea.page-title", "input[placeholder*='Title']"],
+      "field": "title",
+      "maxLength": 200,
+      "optional": true,
+      "waitAfter": 600
+    },
+    {
+      "name": "input_subtitle",
+      "action": "set_input_value",
+      "selector": "textarea[placeholder*='subtitle']",
+      "fallbackSelectors": ["textarea[placeholder*='Subtitle']", "textarea.subtitle"],
+      "field": "summary",
+      "maxLength": 240,
+      "optional": true,
+      "waitAfter": 500
+    },
+    {
+      "name": "input_body",
+      "action": "set_contenteditable",
+      "selector": ".ProseMirror",
+      "fallbackSelectors": ["[contenteditable='true'][role='textbox']", "[contenteditable='true']"],
+      "field": "html",
+      "format": "html",
+      "waitAfter": 1500
+    }
+  ],
+  "successCheck": {
+    "method": "url_changed",
+    "maxWaitSeconds": 6,
+    "message": "Substack draft filled and auto-saved — review in Unzoo Browser before publishing"
+  }
+}

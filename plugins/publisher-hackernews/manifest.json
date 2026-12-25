@@ -1,0 +1,40 @@
+{
+  "manifestVersion": 2,
+  "id": "solomd.publisher.hackernews",
+  "name": "Hacker News 提交助手 (Unzoo Pre-Fill)",
+  "version": "1.0.0",
+  "author": "SoloMD Official",
+  "description": "Pre-fill a compliant Show HN / Ask HN submission (strict 80-char title cap + clean plain text) on news.ycombinator.com/submit. Strictly manual-submit only to respect HN community rules.",
+  "category": "publisher",
+  "minAppVersion": "5.7.0",
+  "requiresUnzoo": true,
+  "capabilities": [
+    "doc:read",
+    "frontmatter:read",
+    "frontmatter:write",
+    "unzoo:invoke",
+    "ui:progress",
+    "ui:toast"
+  ],
+  "permissions": {
+    "allowedDomains": ["news.ycombinator.com"],
+    "allowedUnzooPlugins": []
+  },
+  "config": {
+    "fields": []
+  },
+  "publishers": [
+    {
+      "id": "hackernews",
+      "name": "Hacker News",
+      "description": "Unzoo Flow · 80-Char Title + Plain Text Pre-Fill (Manual Submit Only)",
+      "transport": "unzoo-flow",
+      "flowEntry": "flows/hackernews.flow.json",
+      "supportsDraft": true,
+      "supportsUpdate": false,
+      "supportsPlatformImageUpload": false,
+      "contentFormat": "plainText",
+      "publishUrl": "https://news.ycombinator.com/submit"
+    }
+  ]
+}

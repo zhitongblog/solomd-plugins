@@ -1,0 +1,42 @@
+{
+  "name": "hackernews",
+  "displayName": "Hacker News",
+  "publishUrl": "https://news.ycombinator.com/submit",
+  "loginCheck": {
+    "method": "url_contains",
+    "pattern": "login",
+    "message": "SoloMD + Unzoo: Please sign in to Hacker News in this window — SoloMD will pre-fill the title and text fields (you always click Submit yourself)...",
+    "waitSeconds": 180
+  },
+  "imageRequired": false,
+  "steps": [
+    {
+      "name": "wait_title",
+      "action": "wait_for_selector",
+      "selector": "input[name='title']",
+      "timeoutMs": 15000
+    },
+    {
+      "name": "input_title",
+      "action": "set_input_value",
+      "selector": "input[name='title']",
+      "field": "title",
+      "maxLength": 80,
+      "waitAfter": 500
+    },
+    {
+      "name": "input_text",
+      "action": "set_input_value",
+      "selector": "textarea[name='text']",
+      "field": "plainText",
+      "maxLength": 8000,
+      "optional": true,
+      "waitAfter": 800
+    }
+  ],
+  "successCheck": {
+    "method": "url_changed",
+    "maxWaitSeconds": 3,
+    "message": "Hacker News form pre-filled (80-char title cap) — review and click Submit manually in Unzoo Browser"
+  }
+}

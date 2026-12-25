@@ -1,0 +1,40 @@
+{
+  "manifestVersion": 2,
+  "id": "solomd.publisher.medium",
+  "name": "Medium 发布器 (Unzoo Draft)",
+  "version": "1.0.0",
+  "author": "SoloMD Official",
+  "description": "Auto-fill Medium story Title and rich HTML body into a saved Medium Draft via Unzoo Browser (works even without legacy Medium API tokens).",
+  "category": "publisher",
+  "minAppVersion": "5.7.0",
+  "requiresUnzoo": true,
+  "capabilities": [
+    "doc:read",
+    "frontmatter:read",
+    "frontmatter:write",
+    "unzoo:invoke",
+    "ui:progress",
+    "ui:toast"
+  ],
+  "permissions": {
+    "allowedDomains": ["medium.com"],
+    "allowedUnzooPlugins": []
+  },
+  "config": {
+    "fields": []
+  },
+  "publishers": [
+    {
+      "id": "medium",
+      "name": "Medium",
+      "description": "Unzoo Flow · Auto-fill Medium Story Draft",
+      "transport": "unzoo-flow",
+      "flowEntry": "flows/medium.flow.json",
+      "supportsDraft": true,
+      "supportsUpdate": false,
+      "supportsPlatformImageUpload": false,
+      "contentFormat": "html",
+      "publishUrl": "https://medium.com/new-story"
+    }
+  ]
+}

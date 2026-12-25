@@ -1,0 +1,46 @@
+{
+  "name": "reddit",
+  "displayName": "Reddit",
+  "publishUrl": "https://www.reddit.com/submit",
+  "publishUrlConfigKey": "subredditSubmitUrl",
+  "loginCheck": {
+    "method": "url_contains",
+    "pattern": "login",
+    "message": "SoloMD + Unzoo: Please sign in to Reddit in this window — SoloMD will pre-fill your draft automatically...",
+    "waitSeconds": 180
+  },
+  "imageRequired": false,
+  "steps": [
+    {
+      "name": "wait_title",
+      "action": "wait_for_selector",
+      "selector": "textarea[name='title']",
+      "fallbackSelectors": ["input[name='title']", "textarea[placeholder*='Title']"],
+      "timeoutMs": 15000
+    },
+    {
+      "name": "input_title",
+      "action": "set_input_value",
+      "selector": "textarea[name='title']",
+      "fallbackSelectors": ["input[name='title']", "textarea[placeholder*='Title']"],
+      "field": "title",
+      "maxLength": 300,
+      "waitAfter": 700
+    },
+    {
+      "name": "input_body",
+      "action": "set_contenteditable",
+      "selector": "div[name='body'][contenteditable='true']",
+      "fallbackSelectors": ["[role='textbox'][contenteditable='true']", "textarea[name='text']"],
+      "field": "markdown",
+      "format": "text",
+      "optional": true,
+      "waitAfter": 1200
+    }
+  ],
+  "successCheck": {
+    "method": "url_changed",
+    "maxWaitSeconds": 4,
+    "message": "Reddit post pre-filled — pick subreddit/flair and click Post manually in Unzoo Browser"
+  }
+}

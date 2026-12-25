@@ -1,0 +1,63 @@
+{
+  "manifestVersion": 2,
+  "id": "solomd.publisher.devto",
+  "name": "Dev.to 发布器 (Forem API)",
+  "version": "1.0.0",
+  "author": "SoloMD Official",
+  "description": "Publish or save Markdown drafts directly to Dev.to via the official Forem REST API (supports tags, canonical URL, series, and updating existing articles).",
+  "category": "publisher",
+  "minAppVersion": "5.7.0",
+  "requiresUnzoo": false,
+  "capabilities": [
+    "doc:read",
+    "frontmatter:read",
+    "frontmatter:write",
+    "http:request",
+    "secrets:inject",
+    "ui:progress",
+    "ui:toast"
+  ],
+  "permissions": {
+    "allowedDomains": ["dev.to"],
+    "allowedUnzooPlugins": []
+  },
+  "config": {
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "Dev.to API Key (Settings → Extensions → DEV Community API Keys)",
+        "type": "secret",
+        "required": true,
+        "placeholder": "Paste your Forem / Dev.to API key"
+      },
+      {
+        "key": "canonicalUrl",
+        "label": "Default Canonical URL (optional)",
+        "type": "string",
+        "required": false,
+        "placeholder": "https://yourblog.com/post"
+      },
+      {
+        "key": "series",
+        "label": "Series Name (optional)",
+        "type": "string",
+        "required": false,
+        "placeholder": "e.g. Building SoloMD"
+      }
+    ]
+  },
+  "publishers": [
+    {
+      "id": "devto",
+      "name": "Dev.to",
+      "description": "Forem REST API · Native Markdown · Draft & Update",
+      "transport": "openapi",
+      "supportsDraft": true,
+      "supportsUpdate": true,
+      "supportsPlatformImageUpload": false,
+      "contentFormat": "markdown",
+      "entry": "main.js",
+      "publishUrl": "https://dev.to/dashboard"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "medium",
+  "displayName": "Medium",
+  "publishUrl": "https://medium.com/new-story",
+  "loginCheck": {
+    "method": "url_contains",
+    "pattern": "signin",
+    "message": "SoloMD + Unzoo: Please sign in to Medium in this window — SoloMD will automatically fill your story draft...",
+    "waitSeconds": 180
+  },
+  "imageRequired": false,
+  "steps": [
+    {
+      "name": "wait_editor",
+      "action": "wait_for_selector",
+      "selector": "h3[data-testid='editorTitleParagraph']",
+      "fallbackSelectors": ["h3.graf--title", "[role='textbox']"],
+      "timeoutMs": 15000
+    },
+    {
+      "name": "input_title",
+      "action": "set_contenteditable",
+      "selector": "h3[data-testid='editorTitleParagraph']",
+      "fallbackSelectors": ["h3.graf--title", "[data-default-value='Title']"],
+      "field": "title",
+      "format": "text",
+      "maxLength": 140,
+      "optional": true,
+      "waitAfter": 700
+    },
+    {
+      "name": "input_body",
+      "action": "set_contenteditable",
+      "selector": "p[data-testid='editorParagraphText']",
+      "fallbackSelectors": [".section-inner [contenteditable='true']", "[role='textbox']"],
+      "field": "html",
+      "format": "html",
+      "waitAfter": 1500
+    }
+  ],
+  "successCheck": {
+    "method": "url_changed",
+    "maxWaitSeconds": 6,
+    "message": "Medium story draft saved — review tags and click Publish in Unzoo Browser"
+  }
+}

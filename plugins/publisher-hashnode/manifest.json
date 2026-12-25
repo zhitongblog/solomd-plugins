@@ -1,0 +1,56 @@
+{
+  "manifestVersion": 2,
+  "id": "solomd.publisher.hashnode",
+  "name": "Hashnode 发布器 (GraphQL API)",
+  "version": "1.0.0",
+  "author": "SoloMD Official",
+  "description": "Create drafts or publish/update native Markdown articles on Hashnode via the official GraphQL API.",
+  "category": "publisher",
+  "minAppVersion": "5.7.0",
+  "requiresUnzoo": false,
+  "capabilities": [
+    "doc:read",
+    "frontmatter:read",
+    "frontmatter:write",
+    "http:request",
+    "secrets:inject",
+    "ui:progress",
+    "ui:toast"
+  ],
+  "permissions": {
+    "allowedDomains": ["gql.hashnode.com"],
+    "allowedUnzooPlugins": []
+  },
+  "config": {
+    "fields": [
+      {
+        "key": "apiToken",
+        "label": "Hashnode Personal Access Token (hashnode.com/settings/developer)",
+        "type": "secret",
+        "required": true,
+        "placeholder": "Paste your Hashnode PAT"
+      },
+      {
+        "key": "publicationId",
+        "label": "Hashnode Publication ID (from blog dashboard URL)",
+        "type": "string",
+        "required": true,
+        "placeholder": "e.g. 64f1a2b3c4d5e6f7a8b9c0d1"
+      }
+    ]
+  },
+  "publishers": [
+    {
+      "id": "hashnode",
+      "name": "Hashnode",
+      "description": "Hashnode GraphQL API · Native Markdown · Draft & Publish",
+      "transport": "openapi",
+      "supportsDraft": true,
+      "supportsUpdate": true,
+      "supportsPlatformImageUpload": false,
+      "contentFormat": "markdown",
+      "entry": "main.js",
+      "publishUrl": "https://hashnode.com/drafts"
+    }
+  ]
+}

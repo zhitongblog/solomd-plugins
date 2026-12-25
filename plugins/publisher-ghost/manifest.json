@@ -1,0 +1,48 @@
+{
+  "manifestVersion": 2,
+  "id": "solomd.publisher.ghost",
+  "name": "Ghost 发布器 (Unzoo Draft)",
+  "version": "1.0.0",
+  "author": "SoloMD Official",
+  "description": "Auto-fill Ghost(Pro) post Title and rich HTML body into Ghost's Koenig/Lexical draft editor via Unzoo Browser (draft-first, zero Admin JWT expiry hassle).",
+  "category": "publisher",
+  "minAppVersion": "5.7.0",
+  "requiresUnzoo": true,
+  "capabilities": [
+    "doc:read",
+    "frontmatter:read",
+    "frontmatter:write",
+    "unzoo:invoke",
+    "ui:progress",
+    "ui:toast"
+  ],
+  "permissions": {
+    "allowedDomains": ["*.ghost.io"],
+    "allowedUnzooPlugins": []
+  },
+  "config": {
+    "fields": [
+      {
+        "key": "adminEditorUrl",
+        "label": "Ghost Admin Editor URL (e.g. https://myblog.ghost.io/ghost/#/editor/post)",
+        "type": "string",
+        "required": true,
+        "placeholder": "https://myblog.ghost.io/ghost/#/editor/post"
+      }
+    ]
+  },
+  "publishers": [
+    {
+      "id": "ghost",
+      "name": "Ghost",
+      "description": "Unzoo Flow · Koenig/Lexical Draft Auto-Fill (*.ghost.io)",
+      "transport": "unzoo-flow",
+      "flowEntry": "flows/ghost.flow.json",
+      "supportsDraft": true,
+      "supportsUpdate": false,
+      "supportsPlatformImageUpload": false,
+      "contentFormat": "html",
+      "publishUrl": "https://demo.ghost.io/ghost/#/editor/post"
+    }
+  ]
+}

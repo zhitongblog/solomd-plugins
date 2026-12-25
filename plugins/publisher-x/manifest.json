@@ -1,0 +1,41 @@
+{
+  "manifestVersion": 2,
+  "id": "solomd.publisher.x",
+  "name": "X / Twitter 发布器 (Unzoo)",
+  "version": "1.0.0",
+  "author": "SoloMD Official",
+  "description": "Pre-fill X (Twitter) posts with local image uploads via Unzoo Browser using your real session (draft mode stops before posting; falls back to clipboard when Unzoo is off).",
+  "category": "publisher",
+  "minAppVersion": "5.7.0",
+  "requiresUnzoo": true,
+  "capabilities": [
+    "doc:read",
+    "frontmatter:read",
+    "frontmatter:write",
+    "assets:read",
+    "unzoo:invoke",
+    "ui:progress",
+    "ui:toast"
+  ],
+  "permissions": {
+    "allowedDomains": ["x.com", "twitter.com"],
+    "allowedUnzooPlugins": []
+  },
+  "config": {
+    "fields": []
+  },
+  "publishers": [
+    {
+      "id": "x",
+      "name": "X (Twitter)",
+      "description": "Unzoo Flow · Pre-fill Post + Image Upload (Draft-Safe)",
+      "transport": "unzoo-flow",
+      "flowEntry": "flows/x.flow.json",
+      "supportsDraft": true,
+      "supportsUpdate": false,
+      "supportsPlatformImageUpload": true,
+      "contentFormat": "plainText",
+      "publishUrl": "https://x.com/compose/post"
+    }
+  ]
+}

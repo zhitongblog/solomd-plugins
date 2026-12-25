@@ -1,0 +1,86 @@
+{
+  "manifestVersion": 2,
+  "id": "solomd.publisher.mastodon",
+  "name": "Mastodon 发布器 (REST API Thread)",
+  "version": "1.0.0",
+  "author": "SoloMD Official",
+  "description": "Publish Markdown notes as threaded Mastodon posts with local image uploads across major Mastodon instances (Draft mode posts privately as direct/self-only).",
+  "category": "publisher",
+  "minAppVersion": "5.7.0",
+  "requiresUnzoo": false,
+  "capabilities": [
+    "doc:read",
+    "frontmatter:read",
+    "frontmatter:write",
+    "assets:read",
+    "http:request",
+    "secrets:inject",
+    "ui:progress",
+    "ui:toast"
+  ],
+  "permissions": {
+    "allowedDomains": [
+      "mastodon.social",
+      "fosstodon.org",
+      "hachyderm.io",
+      "infosec.exchange",
+      "mas.to",
+      "mstdn.social",
+      "techhub.social",
+      "mastodon.online"
+    ],
+    "allowedUnzooPlugins": []
+  },
+  "config": {
+    "fields": [
+      {
+        "key": "instanceUrl",
+        "label": "Mastodon Instance URL (e.g. https://mastodon.social)",
+        "type": "string",
+        "required": true,
+        "default": "https://mastodon.social",
+        "placeholder": "https://mastodon.social"
+      },
+      {
+        "key": "accessToken",
+        "label": "Access Token (Preferences → Development → New Application)",
+        "type": "secret",
+        "required": true,
+        "placeholder": "Paste your Mastodon OAuth access token"
+      },
+      {
+        "key": "visibility",
+        "label": "Publish Visibility",
+        "type": "select",
+        "required": false,
+        "default": "public",
+        "options": [
+          { "label": "Public", "value": "public" },
+          { "label": "Unlisted", "value": "unlisted" },
+          { "label": "Followers Only (Private)", "value": "private" }
+        ]
+      },
+      {
+        "key": "maxCharLimit",
+        "label": "Max Characters per Post (default 480)",
+        "type": "string",
+        "required": false,
+        "placeholder": "480"
+      }
+    ]
+  },
+  "publishers": [
+    {
+      "id": "mastodon",
+      "name": "Mastodon",
+      "description": "Mastodon REST API · Auto Thread + Media Upload",
+      "transport": "openapi",
+      "supportsDraft": true,
+      "supportsUpdate": false,
+      "supportsPlatformImageUpload": true,
+      "contentFormat": "plainText",
+      "entry": "main.js",
+      "publishUrl": "https://mastodon.social/"
+    }
+  ]
+}

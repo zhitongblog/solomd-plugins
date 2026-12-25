@@ -1,0 +1,48 @@
+{
+  "manifestVersion": 2,
+  "id": "solomd.publisher.reddit",
+  "name": "Reddit 发布器 (Unzoo Pre-Fill)",
+  "version": "1.0.0",
+  "author": "SoloMD Official",
+  "description": "Pre-fill Reddit post Title and Markdown body into your target subreddit composer via Unzoo Browser. Always stops before Submit so you can choose flair and follow subreddit rules.",
+  "category": "publisher",
+  "minAppVersion": "5.7.0",
+  "requiresUnzoo": true,
+  "capabilities": [
+    "doc:read",
+    "frontmatter:read",
+    "frontmatter:write",
+    "unzoo:invoke",
+    "ui:progress",
+    "ui:toast"
+  ],
+  "permissions": {
+    "allowedDomains": ["www.reddit.com", "reddit.com", "old.reddit.com"],
+    "allowedUnzooPlugins": []
+  },
+  "config": {
+    "fields": [
+      {
+        "key": "subredditSubmitUrl",
+        "label": "Subreddit Submit URL (optional, e.g. https://www.reddit.com/r/Markdown/submit)",
+        "type": "string",
+        "required": false,
+        "placeholder": "https://www.reddit.com/r/Markdown/submit"
+      }
+    ]
+  },
+  "publishers": [
+    {
+      "id": "reddit",
+      "name": "Reddit",
+      "description": "Unzoo Flow · Pre-Fill Title & Markdown (Manual Submit Only)",
+      "transport": "unzoo-flow",
+      "flowEntry": "flows/reddit.flow.json",
+      "supportsDraft": true,
+      "supportsUpdate": false,
+      "supportsPlatformImageUpload": false,
+      "contentFormat": "markdown",
+      "publishUrl": "https://www.reddit.com/submit"
+    }
+  ]
+}

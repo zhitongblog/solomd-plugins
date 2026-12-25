@@ -1,0 +1,64 @@
+{
+  "manifestVersion": 2,
+  "id": "solomd.publisher.bluesky",
+  "name": "Bluesky 发布器 (AT Protocol Thread)",
+  "version": "1.0.0",
+  "author": "SoloMD Official",
+  "description": "Auto-split Markdown notes into numbered Bluesky threads with up to 4 local image uploads via official AT Protocol (App Password stored in OS Keychain).",
+  "category": "publisher",
+  "minAppVersion": "5.7.0",
+  "requiresUnzoo": false,
+  "capabilities": [
+    "doc:read",
+    "frontmatter:read",
+    "frontmatter:write",
+    "assets:read",
+    "http:request",
+    "secrets:inject",
+    "ui:progress",
+    "ui:toast"
+  ],
+  "permissions": {
+    "allowedDomains": ["bsky.social"],
+    "allowedUnzooPlugins": []
+  },
+  "config": {
+    "fields": [
+      {
+        "key": "handle",
+        "label": "Bluesky Handle (e.g. alice.bsky.social or custom domain)",
+        "type": "string",
+        "required": true,
+        "placeholder": "alice.bsky.social"
+      },
+      {
+        "key": "appPassword",
+        "label": "Bluesky App Password (Settings → Privacy & Security → App Passwords)",
+        "type": "secret",
+        "required": true,
+        "placeholder": "xxxx-xxxx-xxxx-xxxx"
+      },
+      {
+        "key": "maxThreadPosts",
+        "label": "Max Posts per Thread (1–15, default 8)",
+        "type": "string",
+        "required": false,
+        "placeholder": "8"
+      }
+    ]
+  },
+  "publishers": [
+    {
+      "id": "bluesky",
+      "name": "Bluesky",
+      "description": "AT Protocol · Auto Thread Split + Image Upload",
+      "transport": "openapi",
+      "supportsDraft": true,
+      "supportsUpdate": false,
+      "supportsPlatformImageUpload": true,
+      "contentFormat": "plainText",
+      "entry": "main.js",
+      "publishUrl": "https://bsky.app/"
+    }
+  ]
+}
