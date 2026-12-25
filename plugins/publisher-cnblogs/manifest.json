@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "solomd.publisher.cnblogs",
   "name": "博客园发布器 (CNBlogs)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "SoloMD Official",
   "description": "通过博客园官方 MetaWeblog API 一键发布文章：自动将本地图片上传至博客园官方图床并替换副本链接，支持草稿箱模式与二次更新已有文章。",
   "category": "publisher",
@@ -40,10 +40,10 @@
       },
       {
         "key": "accessToken",
-        "label": "MetaWeblog 访问令牌（博客园后台 → 设置 → 底部 MetaWeblog 访问令牌）",
+        "label": "Access Tokens（博客园后台 → 设置 → 底部 Access Tokens / MetaWeblog 访问令牌）",
         "type": "secret",
         "required": true,
-        "placeholder": "粘贴访问令牌（加密存入系统钥匙串）"
+        "placeholder": "粘贴 Access Tokens（加密存入系统钥匙串）"
       },
       {
         "key": "category",

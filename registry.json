@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-25T07:34:26.382Z",
+  "updatedAt": "2026-12-25T11:27:13.158Z",
   "plugins": [
     {
       "id": "solomd.publisher.bluesky",
@@ -30,7 +30,7 @@
     {
       "id": "solomd.publisher.cnblogs",
       "name": "博客园发布器 (CNBlogs)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "SoloMD Official",
       "description": "通过博客园官方 MetaWeblog API 一键发布文章：自动将本地图片上传至博客园官方图床并替换副本链接，支持草稿箱模式与二次更新已有文章。",
       "category": "publisher",
@@ -48,8 +48,8 @@
       "allowedDomains": [
         "rpc.cnblogs.com"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.cnblogs-1.0.0.solomd-plugin",
-      "sha256": "b33c7b8ec62da3c96f2e822c9c8ce3259f0cfd2e250ef9dfb94276c662abd02f",
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.cnblogs-1.0.1.solomd-plugin",
+      "sha256": "2aa728092fa5858a1780773003e5a82e252d0becb46528ff10ba21e3614d3707",
       "minAppVersion": "5.6.8"
     },
     {
