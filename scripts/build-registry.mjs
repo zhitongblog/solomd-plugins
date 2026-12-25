@@ -18,8 +18,10 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const PLUGINS_DIR = path.join(ROOT, 'plugins');
+const SKILLS_DIR = path.join(ROOT, 'skills');
 const DIST_DIR = path.join(ROOT, 'dist');
 const PACKAGES_DIR = path.join(DIST_DIR, 'packages');
+const DIST_SKILLS_DIR = path.join(DIST_DIR, 'skills');
 
 const BASE_URL = (process.env.PUBLIC_BASE_URL || 'https://solomd-plugins.pages.dev').replace(/\/+$/, '');
 
@@ -186,4 +188,175 @@ const json = JSON.stringify(registry, null, 2) + '\n';
 fs.writeFileSync(path.join(ROOT, 'registry.json'), json, 'utf8');
 fs.writeFileSync(path.join(DIST_DIR, 'registry.json'), json, 'utf8');
 
-console.log(`\n✅ Built ${entries.length} deterministic plugin package(s) and wrote registry.json`);
+// ---- Build Agent Skills Registry (`skills/*.yml` -> `skills-registry.json`) ----
+const skillEntries = [];
+if (fs.existsSync(SKILLS_DIR)) {
+  fs.mkdirSync(DIST_SKILLS_DIR, { recursive: true });
+  const skillFiles = fs
+    .readdirSync(SKILLS_DIR)
+    .filter((f) => /\.ya?ml$/i.test(f))
+    .sort((a, b) => a.localeCompare(b, 'en'));
+
+  const readYamlScalar = (raw, key) => {
+    const m = new RegExp(`^${key}:\\s*(.+)$`, 'm').exec(raw);
+    if (!m) return '';
+    return m[1].trim().replace(/^["']|["']$/g, '');
+  };
+  const readPromptSummary = (raw) => {
+    const idx = raw.search(/^prompt:\s*\|?/m);
+    if (idx < 0) return '';
+    const lines = raw
+      .slice(idx)
+      .split(/\r?\n/)
+      .slice(1)
+      .map((l) => l.trim())
+      .filter(Boolean);
+    return (lines[0] || '').slice(0, 140);
+  };
+
+  for (const file of skillFiles) {
+    const abs = path.join(SKILLS_DIR, file);
+    const buf = fs.readFileSync(abs);
+    const raw = buf.toString('utf8');
+    const sha256 = crypto.createHash('sha256').update(buf).digest('hex');
+    fs.copyFileSync(abs, path.join(DIST_SKILLS_DIR, file));
+
+    const slug = file.replace(/\.ya?ml$/i, '');
+    const name = readYamlScalar(raw, 'name') || slug;
+    const trigger = readYamlScalar(raw, 'trigger') || 'manual';
+    const description = readYamlScalar(raw, 'description') || readPromptSummary(raw);
+    const author = readYamlScalar(raw, 'author') || 'SoloMD Official';
+    const category = readYamlScalar(raw, 'category') || 'automation';
+    const match = readYamlScalar(raw, 'match');
+    const allowWrite = readYamlScalar(raw, 'allow-write') === 'true';
+
+    skillEntries.push({
+      id: `solomd.skill.${slug.replace(/^\d+-/, '')}`,
+      file,
+      name,
+      trigger,
+      match,
+      allowWrite,
+      author,
+      category,
+      description,
+      downloadUrl: `${BASE_URL}/skills/${file}`,
+      githubUrl: `https://github.com/zhitongblog/solomd-plugins/blob/main/skills/${file}`,
+      sha256,
+    });
+  }
+
+  const skillsPackBuf = createDeterministicZip(SKILLS_DIR);
+  const skillsPackName = 'solomd-skills-all.zip';
+  fs.writeFileSync(path.join(DIST_SKILLS_DIR, skillsPackName), skillsPackBuf);
+  const skillsPackSha = crypto.createHash('sha256').update(skillsPackBuf).digest('hex');
+
+  const skillsRegistry = {
+    schemaVersion: 1,
+    updatedAt: registry.updatedAt,
+    bundleUrl: `${BASE_URL}/skills/${skillsPackName}`,
+    bundleSha256: skillsPackSha,
+    skills: skillEntries,
+  };
+  const skillsJson = JSON.stringify(skillsRegistry, null, 2) + '\n';
+  fs.writeFileSync(path.join(ROOT, 'skills-registry.json'), skillsJson, 'utf8');
+  fs.writeFileSync(path.join(DIST_DIR, 'skills-registry.json'), skillsJson, 'utf8');
+  console.log(`  ✨ Packaged ${skillEntries.length} Agent Skill(s) -> skills-registry.json + ${skillsPackName}`);
+}
+
+// ---- CORS headers for Cloudflare Pages ----
+fs.writeFileSync(
+  path.join(DIST_DIR, '_headers'),
+  `/*\n  Access-Control-Allow-Origin: *\n  Access-Control-Allow-Methods: GET, HEAD, OPTIONS\n`,
+  'utf8',
+);
+
+// ---- Visual Storefront index.html at https://solomd-plugins.pages.dev/ ----
+const escHtml = (s) =>
+  String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+const pluginCards = entries
+  .map(
+    (p) => `
+      <article class="card">
+        <div class="card__top">
+          <strong>${escHtml(p.name)}</strong>
+          <span class="tag">${p.requiresUnzoo ? 'Unzoo' : 'OpenAPI'} · v${escHtml(p.version)}</span>
+        </div>
+        <p>${escHtml(p.description)}</p>
+        <div class="meta"><code>${escHtml(p.id)}</code> · <a href="${escHtml(p.downloadUrl)}">Download .solomd-plugin</a></div>
+      </article>`,
+  )
+  .join('\n');
+
+const skillCards = skillEntries
+  .map(
+    (s) => `
+      <article class="card">
+        <div class="card__top">
+          <strong>${escHtml(s.name)}</strong>
+          <span class="tag">${escHtml(s.trigger)}</span>
+        </div>
+        <p>${escHtml(s.description)}</p>
+        <div class="meta"><code>${escHtml(s.file)}</code> · <a href="${escHtml(s.downloadUrl)}">Raw YAML</a> · <a href="${escHtml(s.githubUrl)}" target="_blank" rel="noopener">GitHub</a></div>
+      </article>`,
+  )
+  .join('\n');
+
+const indexHtml = `<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SoloMD Plugins &amp; Skills Registry</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #0f1115; --card: #171a21; --bd: #282d38; --fg: #eef2f7; --muted: #98a2b3; --accent: #ff9f40; }
+    @media (prefers-color-scheme: light) { :root { --bg: #f8fafc; --card: #ffffff; --bd: #e2e8f0; --fg: #0f172a; --muted: #475569; --accent: #d97706; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", sans-serif; background: var(--bg); color: var(--fg); line-height: 1.6; }
+    main { max-width: 1040px; margin: 0 auto; padding: 40px 20px 72px; }
+    h1 { margin: 0 0 10px; font-size: clamp(1.8rem, 3.2vw, 2.5rem); }
+    h2 { margin: 40px 0 14px; font-size: 1.35rem; }
+    .lead { color: var(--muted); max-width: 720px; margin: 0 0 22px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 8px; border: 1px solid var(--bd); background: var(--card); color: var(--fg); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .btn--primary { background: var(--accent); border-color: var(--accent); color: #111827; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--bd); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .card__top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card p { margin: 0; font-size: 13.5px; color: var(--muted); flex: 1; }
+    .tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--bd); color: var(--accent); font-family: ui-monospace, monospace; white-space: nowrap; }
+    .meta { font-size: 12px; color: var(--muted); }
+    .meta a { color: var(--accent); text-decoration: none; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>SoloMD Plugins &amp; Skills Registry</h1>
+    <p class="lead">官方与社区插件仓库（SHA-256 校验 · 热更新分发）及 Agent Skills（单 YAML 文件即可投稿）。欢迎提交你的发布插件或写作 / 科研 / 复盘 Skill！</p>
+    <div class="actions">
+      <a class="btn btn--primary" href="https://solomd.app/zh/plugins/">打开官网插件与 Skill 市场 →</a>
+      <a class="btn" href="https://github.com/zhitongblog/solomd-plugins/issues/new?template=submit-skill.yml" target="_blank" rel="noopener">✨ 提交 Agent Skill</a>
+      <a class="btn" href="https://github.com/zhitongblog/solomd-plugins/issues/new?template=submit-plugin.yml" target="_blank" rel="noopener">🔌 提交插件</a>
+      <a class="btn" href="./registry.json">registry.json</a>
+      <a class="btn" href="./skills-registry.json">skills-registry.json</a>
+      <a class="btn" href="./skills/solomd-skills-all.zip">⬇ 下载全部 Skills (.zip)</a>
+    </div>
+
+    <h2>🔌 Official Plugins (${entries.length})</h2>
+    <div class="grid">${pluginCards}</div>
+
+    <h2>✨ Agent Skills / Recipes (${skillEntries.length})</h2>
+    <div class="grid">${skillCards}</div>
+  </main>
+</body>
+</html>
+`;
+fs.writeFileSync(path.join(DIST_DIR, 'index.html'), indexHtml, 'utf8');
+
+console.log(`\n✅ Built ${entries.length} plugin(s), ${skillEntries.length} skill(s), registry.json, skills-registry.json & index.html`);

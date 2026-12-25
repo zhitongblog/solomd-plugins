@@ -1,0 +1,50 @@
+name: "🔌 Submit a Plugin / 提交插件"
+description: "Submit a new SoloMD Plugin (social/blog publisher, workflow tool, importer, etc.) to the official marketplace"
+title: "[Plugin] "
+labels: ["plugin-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢为 **SoloMD 插件市场** 贡献插件！你可以直接提交 PR 到 `plugins/<your-plugin>/`，或先填表登记由维护者协助审核上架。
+        Thank you for contributing a plugin to the **SoloMD Plugin Marketplace**! You can open a PR under `plugins/<your-plugin>/` or submit this form first.
+  - type: input
+    id: name
+    attributes:
+      label: Plugin Name / 插件名称
+      placeholder: "e.g. CSDN 发布器 / Medium Publisher"
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author & Homepage / 作者署名与主页链接（将展示在插件市场与鸣谢墙）
+      placeholder: "e.g. @yourname · https://yourblog.com"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category / 插件分类
+      options:
+        - Social / Blog Publisher (OpenAPI)
+        - Social / Blog Publisher (Unzoo Browser Flow)
+        - Writing / Formatting / Workflow Tool
+        - Importer / Exporter
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What does it do? / 功能介绍
+      placeholder: "简述插件解决的场景、支持的配置项与域名白名单..."
+    validations:
+      required: true
+  - type: input
+    id: repo_url
+    attributes:
+      label: Source Repo or PR Link / 源码仓库或 PR 链接
+      placeholder: "https://github.com/..."
+    validations:
+      required: false

@@ -1,0 +1,59 @@
+name: "✨ Submit an Agent Skill / 提交 Skill（Recipe）"
+description: "Submit a reusable SoloMD Agent Skill (.yml) for writing, research, review, translation, or knowledge management"
+title: "[Skill] "
+labels: ["skill-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **单个 YAML 文件即可投稿！** 优秀 Skill 将收录进官方 `skills-registry.json` 与 `solomd-skills` 合集，并署名展示在 [solomd.app/zh/plugins/](https://solomd.app/zh/plugins/) 与鸣谢墙。
+        **A single `.yml` file is all it takes!** Accepted skills join `skills-registry.json` and the official SoloMD Skill Pack with full author credit.
+  - type: input
+    id: name
+    attributes:
+      label: Skill Name / Skill 名称
+      placeholder: "e.g. 小红书爆款改写 / Academic Paper Proofreader"
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author & Homepage / 作者署名与主页链接
+      placeholder: "e.g. @yourname · https://yourblog.com"
+    validations:
+      required: true
+  - type: dropdown
+    id: trigger
+    attributes:
+      label: Trigger Mode / 触发方式
+      options:
+        - manual (手动运行)
+        - on-save (保存笔记时触发)
+        - on-tag-add (添加标签时触发)
+        - schedule (定时 Cron 运行)
+        - on-commit (AutoGit 提交后触发)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Use Case & Highlights / 适用场景与效果说明
+      placeholder: "描述这个 Skill 解决什么写作/知识管理痛点，输入什么、输出什么..."
+    validations:
+      required: true
+  - type: textarea
+    id: yaml
+    attributes:
+      label: Skill YAML Content / Skill YAML 内容（可直接粘贴）
+      render: yaml
+      placeholder: |
+        name: 会议纪要行动项提炼
+        description: 自动从会议笔记中提炼结论、待办负责人与截止日期
+        trigger: on-save
+        match: "meetings/**/*.md"
+        allow-write: true
+        write-cap: 5
+        prompt: |
+          阅读当前会议笔记，在末尾补充「核心结论」与「行动项 (- [ ] 事项 @负责人 截止日)」。
+    validations:
+      required: true
