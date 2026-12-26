@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "solomd.publisher.hashnode",
   "name": "Hashnode 发布器 (GraphQL API)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "SoloMD Official",
   "description": "Create drafts or publish/update native Markdown articles on Hashnode via the official GraphQL API.",
   "category": "publisher",
@@ -18,7 +18,9 @@
     "ui:toast"
   ],
   "permissions": {
-    "allowedDomains": ["gql.hashnode.com"],
+    "allowedDomains": [
+      "gql.hashnode.com"
+    ],
     "allowedUnzooPlugins": []
   },
   "config": {
@@ -50,7 +52,8 @@
       "supportsPlatformImageUpload": false,
       "contentFormat": "markdown",
       "entry": "main.js",
-      "publishUrl": "https://hashnode.com/drafts"
+      "publishUrl": "https://hashnode.com/drafts",
+      "supportsConnectionTest": true
     }
   ]
 }

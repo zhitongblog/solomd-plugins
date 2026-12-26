@@ -18,6 +18,38 @@ function sanitizeDevtoTags(tags) {
 }
 
 const payload = solomd.payload;
+
+// Read-only connection & credential test via GET /api/users/me (no post created)
+if (payload && payload.mode === 'test') {
+  solomd.progress(30, 'Testing Dev.to API key…');
+  const testResp = await solomd.http.request({
+    url: 'https://dev.to/api/users/me',
+    method: 'GET',
+    headers: {
+      'api-key': '${secret.apiKey}',
+      Accept: 'application/vnd.forem.api-v1+json',
+    },
+    timeoutMs: 12000,
+  });
+  if (!testResp.ok) {
+    return {
+      success: false,
+      status: 'failed',
+      message: `Dev.to auth failed (HTTP ${testResp.status}): ${String(testResp.body || '').slice(0, 200)}`,
+    };
+  }
+  let me = {};
+  try { me = JSON.parse(testResp.body || '{}'); } catch {}
+  if (!me.username && !me.id) {
+    return { success: false, status: 'failed', message: 'Dev.to returned an unexpected response.' };
+  }
+  return {
+    success: true,
+    status: 'ok',
+    message: `Connected to Dev.to as @${me.username || me.name || me.id}`,
+  };
+}
+
 const isUpdate = Boolean(payload.existingPostId);
 const published = payload.publishMode === 'publish';
 const canonicalUrl = String(solomd.config.canonicalUrl || '').trim();

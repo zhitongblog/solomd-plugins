@@ -92,6 +92,43 @@ if (!blogApp || !username) {
 
 const rpcUrl = `https://rpc.cnblogs.com/metaweblog/${encodeURIComponent(blogApp)}`;
 const payload = solomd.payload;
+
+// Read-only connection & credential test via blogger.getUsersBlogs (no post created)
+if (payload && payload.mode === 'test') {
+  solomd.progress(30, '正在测试博客园 MetaWeblog 连接与鉴权…');
+  const testXml = `<?xml version="1.0" encoding="utf-8"?>
+<methodCall>
+  <methodName>blogger.getUsersBlogs</methodName>
+  <params>
+    <param><value><string>${escapeXml(blogApp)}</string></value></param>
+    <param><value><string>${escapeXml(username)}</string></value></param>
+    <param><value><string>\${secret.accessToken:xml}</string></value></param>
+  </params>
+</methodCall>`;
+  const testResp = await solomd.http.request({
+    url: rpcUrl,
+    method: 'POST',
+    headers: { 'Content-Type': 'text/xml; charset=utf-8' },
+    body: testXml,
+    timeoutMs: 12000,
+  });
+  if (!testResp.ok) {
+    return { success: false, status: 'failed', message: `连接博客园失败 (HTTP ${testResp.status})` };
+  }
+  const testFault = parseXmlFault(testResp.body);
+  if (testFault) {
+    return { success: false, status: 'failed', message: `博客园鉴权失败：${testFault}` };
+  }
+  const blogName = extractXmlMember(testResp.body, 'blogName') || blogApp;
+  const blogUrl = extractXmlMember(testResp.body, 'url') || '';
+  return {
+    success: true,
+    status: 'ok',
+    url: blogUrl || undefined,
+    message: `连接成功：${blogName}${blogUrl ? ` (${blogUrl})` : ''}`,
+  };
+}
+
 const assets = Array.isArray(payload.assets) ? payload.assets : [];
 
 // 1. Upload local images to CNBlogs official image host via metaWeblog.newMediaObject

@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "solomd.publisher.bluesky",
   "name": "Bluesky 发布器 (AT Protocol Thread)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "SoloMD Official",
   "description": "Auto-split Markdown notes into numbered Bluesky threads with up to 4 local image uploads via official AT Protocol (App Password stored in OS Keychain).",
   "category": "publisher",
@@ -19,7 +19,9 @@
     "ui:toast"
   ],
   "permissions": {
-    "allowedDomains": ["bsky.social"],
+    "allowedDomains": [
+      "bsky.social"
+    ],
     "allowedUnzooPlugins": []
   },
   "config": {
@@ -58,7 +60,8 @@
       "supportsPlatformImageUpload": true,
       "contentFormat": "plainText",
       "entry": "main.js",
-      "publishUrl": "https://bsky.app/"
+      "publishUrl": "https://bsky.app/",
+      "supportsConnectionTest": true
     }
   ]
 }

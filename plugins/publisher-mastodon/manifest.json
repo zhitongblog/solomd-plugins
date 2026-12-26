@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "solomd.publisher.mastodon",
   "name": "Mastodon 发布器 (REST API Thread)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "SoloMD Official",
   "description": "Publish Markdown notes as threaded Mastodon posts with local image uploads across major Mastodon instances (Draft mode posts privately as direct/self-only).",
   "category": "publisher",
@@ -55,9 +55,18 @@
         "required": false,
         "default": "public",
         "options": [
-          { "label": "Public", "value": "public" },
-          { "label": "Unlisted", "value": "unlisted" },
-          { "label": "Followers Only (Private)", "value": "private" }
+          {
+            "label": "Public",
+            "value": "public"
+          },
+          {
+            "label": "Unlisted",
+            "value": "unlisted"
+          },
+          {
+            "label": "Followers Only (Private)",
+            "value": "private"
+          }
         ]
       },
       {
@@ -80,7 +89,8 @@
       "supportsPlatformImageUpload": true,
       "contentFormat": "plainText",
       "entry": "main.js",
-      "publishUrl": "https://mastodon.social/"
+      "publishUrl": "https://mastodon.social/",
+      "supportsConnectionTest": true
     }
   ]
 }

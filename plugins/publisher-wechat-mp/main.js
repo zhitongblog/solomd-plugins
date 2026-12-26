@@ -41,6 +41,33 @@ if (!appId) {
 }
 
 const payload = solomd.payload;
+
+// Read-only connection & credential test via cgi-bin/token (no media or draft created)
+if (payload && payload.mode === 'test') {
+  solomd.progress(30, '正在测试微信公众号 AppID/AppSecret 与 IP 白名单…');
+  const testResp = await solomd.http.request({
+    url: `https://api.weixin.qq.com/cgi-bin/token?grant_type=client_credential&appid=${encodeURIComponent(appId)}&secret=\${secret.appSecret}`,
+    method: 'GET',
+    timeoutMs: 12000,
+  });
+  let testData = {};
+  try { testData = parseJsonOrThrow(testResp, '获取微信 Token'); } catch (err) {
+    return { success: false, status: 'failed', message: err instanceof Error ? err.message : String(err) };
+  }
+  if (!testData.access_token) {
+    return {
+      success: false,
+      status: 'failed',
+      message: `微信鉴权失败：${testData.errcode ? `[${testData.errcode}] ` : ''}${testData.errmsg || testResp.body}（请检查 AppID/AppSecret 与 IP 白名单）`,
+    };
+  }
+  return {
+    success: true,
+    status: 'ok',
+    message: `连接成功：已获取微信 Access Token（有效期 ${testData.expires_in || 7200}s）`,
+  };
+}
+
 const assets = Array.isArray(payload.assets) ? payload.assets : [];
 const coverPath = payload.coverImagePath || (assets[0] ? assets[0].localPath : '');
 if (!coverPath) {

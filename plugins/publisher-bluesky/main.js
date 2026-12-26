@@ -51,6 +51,39 @@ if (!handle) {
 
 const maxPosts = Math.min(15, Math.max(1, parseInt(String(solomd.config.maxThreadPosts || '8'), 10) || 8));
 const payload = solomd.payload;
+
+// Read-only connection & credential test (no post created)
+if (payload && payload.mode === 'test') {
+  solomd.progress(30, 'Testing Bluesky credentials…');
+  const testResp = await solomd.http.request({
+    url: 'https://bsky.social/xrpc/com.atproto.server.createSession',
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+    body: JSON.stringify({
+      identifier: handle,
+      password: '${secret.appPassword}',
+    }),
+    timeoutMs: 12000,
+  });
+  if (!testResp.ok) {
+    return {
+      success: false,
+      status: 'failed',
+      message: `Bluesky auth failed (HTTP ${testResp.status}): ${String(testResp.body || '').slice(0, 200)}`,
+    };
+  }
+  let sess = {};
+  try { sess = JSON.parse(testResp.body || '{}'); } catch {}
+  if (!sess.accessJwt || !sess.did) {
+    return { success: false, status: 'failed', message: 'Bluesky createSession did not return accessJwt / did.' };
+  }
+  return {
+    success: true,
+    status: 'ok',
+    message: `Connected as @${sess.handle || handle} (${sess.did})`,
+  };
+}
+
 const posts = splitIntoThread(payload.title || '', payload.plainText || payload.markdown || '', 295, maxPosts);
 if (posts.length === 0) {
   return { success: false, status: 'failed', message: 'Note content is empty.' };

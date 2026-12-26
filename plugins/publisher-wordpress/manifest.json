@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "solomd.publisher.wordpress",
   "name": "WordPress 发布器 (WP REST v2)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "SoloMD Official",
   "description": "通过 WordPress REST API v2 + Application Password 自动上传本地图片至媒体库并创建/更新草稿或正式文章。",
   "category": "publisher",
@@ -19,7 +19,9 @@
     "ui:toast"
   ],
   "permissions": {
-    "allowedDomains": ["*.wordpress.com"],
+    "allowedDomains": [
+      "*.wordpress.com"
+    ],
     "allowedUnzooPlugins": []
   },
   "config": {
@@ -51,7 +53,8 @@
       "supportsPlatformImageUpload": true,
       "contentFormat": "html",
       "entry": "main.js",
-      "publishUrl": "https://wordpress.com/posts"
+      "publishUrl": "https://wordpress.com/posts",
+      "supportsConnectionTest": true
     }
   ]
 }

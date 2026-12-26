@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "solomd.publisher.wechat-mp",
   "name": "微信公众号草稿箱 (WeChat MP)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "SoloMD Official",
   "description": "通过微信公众平台官方 API 自动上传封面图与正文图片，并将富文本排版推送至公众号草稿箱（需在微信后台配置 IP 白名单）。",
   "category": "publisher",
@@ -19,7 +19,9 @@
     "ui:toast"
   ],
   "permissions": {
-    "allowedDomains": ["api.weixin.qq.com"],
+    "allowedDomains": [
+      "api.weixin.qq.com"
+    ],
     "allowedUnzooPlugins": []
   },
   "config": {
@@ -58,7 +60,8 @@
       "supportsPlatformImageUpload": true,
       "contentFormat": "html",
       "entry": "main.js",
-      "publishUrl": "https://mp.weixin.qq.com/"
+      "publishUrl": "https://mp.weixin.qq.com/",
+      "supportsConnectionTest": true
     }
   ]
 }

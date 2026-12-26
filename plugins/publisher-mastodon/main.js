@@ -51,6 +51,38 @@ if (!/^https:\/\/[a-z0-9.-]+$/i.test(instanceUrl)) {
 
 const maxChars = Math.min(5000, Math.max(200, parseInt(String(solomd.config.maxCharLimit || '480'), 10) || 480));
 const payload = solomd.payload;
+
+// Read-only connection & credential test via verify_credentials (no toot posted)
+if (payload && payload.mode === 'test') {
+  solomd.progress(30, 'Testing Mastodon token…');
+  const testResp = await solomd.http.request({
+    url: `${instanceUrl}/api/v1/accounts/verify_credentials`,
+    method: 'GET',
+    headers: {
+      Authorization: 'Bearer ${secret.accessToken}',
+    },
+    timeoutMs: 12000,
+  });
+  if (!testResp.ok) {
+    return {
+      success: false,
+      status: 'failed',
+      message: `Mastodon auth failed (HTTP ${testResp.status}): ${String(testResp.body || '').slice(0, 200)}`,
+    };
+  }
+  let acct = {};
+  try { acct = JSON.parse(testResp.body || '{}'); } catch {}
+  if (!acct.id && !acct.acct) {
+    return { success: false, status: 'failed', message: 'Mastodon returned an unexpected response.' };
+  }
+  return {
+    success: true,
+    status: 'ok',
+    url: acct.url || undefined,
+    message: `Connected to ${instanceUrl} as @${acct.acct || acct.username || acct.id}`,
+  };
+}
+
 const toots = splitIntoToots(payload.title || '', payload.plainText || payload.markdown || '', maxChars, 10);
 if (toots.length === 0) {
   return { success: false, status: 'failed', message: 'Note content is empty.' };

@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "solomd.publisher.devto",
   "name": "Dev.to 发布器 (Forem API)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "SoloMD Official",
   "description": "Publish or save Markdown drafts directly to Dev.to via the official Forem REST API (supports tags, canonical URL, series, and updating existing articles).",
   "category": "publisher",
@@ -18,7 +18,9 @@
     "ui:toast"
   ],
   "permissions": {
-    "allowedDomains": ["dev.to"],
+    "allowedDomains": [
+      "dev.to"
+    ],
     "allowedUnzooPlugins": []
   },
   "config": {
@@ -57,7 +59,8 @@
       "supportsPlatformImageUpload": false,
       "contentFormat": "markdown",
       "entry": "main.js",
-      "publishUrl": "https://dev.to/dashboard"
+      "publishUrl": "https://dev.to/dashboard",
+      "supportsConnectionTest": true
     }
   ]
 }

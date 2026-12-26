@@ -26,6 +26,38 @@ if (!siteUrl) {
 }
 
 const payload = solomd.payload;
+
+// Read-only connection & credential test via /wp-json/wp/v2/users/me (no post created)
+if (payload && payload.mode === 'test') {
+  solomd.progress(30, 'Testing WordPress REST API credentials…');
+  const testResp = await solomd.http.request({
+    url: `${siteUrl}/wp-json/wp/v2/users/me`,
+    method: 'GET',
+    headers: {
+      Authorization: 'Basic ${secret.basicAuthB64}',
+    },
+    timeoutMs: 12000,
+  });
+  if (!testResp.ok) {
+    return {
+      success: false,
+      status: 'failed',
+      message: `WordPress auth failed (HTTP ${testResp.status}): ${String(testResp.body || '').slice(0, 200)}`,
+    };
+  }
+  let user = {};
+  try { user = JSON.parse(testResp.body || '{}'); } catch {}
+  if (!user.id && !user.name && !user.slug) {
+    return { success: false, status: 'failed', message: 'WordPress returned an unexpected response.' };
+  }
+  return {
+    success: true,
+    status: 'ok',
+    url: user.link || undefined,
+    message: `Connected to ${siteUrl} as ${user.name || user.slug || `#${user.id}`}`,
+  };
+}
+
 const assets = Array.isArray(payload.assets) ? payload.assets : [];
 let finalHtml = payload.html || '';
 let featuredMediaId;

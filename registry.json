@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-25T11:27:13.158Z",
+  "updatedAt": "2026-12-26T01:09:06.110Z",
   "plugins": [
     {
       "id": "solomd.publisher.bluesky",
       "name": "Bluesky 发布器 (AT Protocol Thread)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "SoloMD Official",
       "description": "Auto-split Markdown notes into numbered Bluesky threads with up to 4 local image uploads via official AT Protocol (App Password stored in OS Keychain).",
       "category": "publisher",
@@ -23,14 +23,14 @@
       "allowedDomains": [
         "bsky.social"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.bluesky-1.0.0.solomd-plugin",
-      "sha256": "8f5eb4c82a35de59a369a3493dbb654189b258c36625d052541eb01259b7878a",
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.bluesky-1.0.1.solomd-plugin",
+      "sha256": "416b2df566b49d53dcb55ca5ada42308a44197b828c39537941932a613d9f5f9",
       "minAppVersion": "5.7.0"
     },
     {
       "id": "solomd.publisher.cnblogs",
       "name": "博客园发布器 (CNBlogs)",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": "SoloMD Official",
       "description": "通过博客园官方 MetaWeblog API 一键发布文章：自动将本地图片上传至博客园官方图床并替换副本链接，支持草稿箱模式与二次更新已有文章。",
       "category": "publisher",
@@ -48,14 +48,14 @@
       "allowedDomains": [
         "rpc.cnblogs.com"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.cnblogs-1.0.1.solomd-plugin",
-      "sha256": "2aa728092fa5858a1780773003e5a82e252d0becb46528ff10ba21e3614d3707",
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.cnblogs-1.0.2.solomd-plugin",
+      "sha256": "e71468a74be4c9df125f34a70ce0afef852de9b53f90ed1a54c09df15fa5d484",
       "minAppVersion": "5.6.8"
     },
     {
       "id": "solomd.publisher.devto",
       "name": "Dev.to 发布器 (Forem API)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "SoloMD Official",
       "description": "Publish or save Markdown drafts directly to Dev.to via the official Forem REST API (supports tags, canonical URL, series, and updating existing articles).",
       "category": "publisher",
@@ -72,8 +72,8 @@
       "allowedDomains": [
         "dev.to"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.devto-1.0.0.solomd-plugin",
-      "sha256": "346d5aa92413b8bc55977752971343fe464e964e046ac81e55ec68818adb39c4",
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.devto-1.0.1.solomd-plugin",
+      "sha256": "b62fd31ed84fc7c85683119958bc661fd353bd1295a3299eaea766aae9de3d88",
       "minAppVersion": "5.7.0"
     },
     {
@@ -148,7 +148,7 @@
     {
       "id": "solomd.publisher.hashnode",
       "name": "Hashnode 发布器 (GraphQL API)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "SoloMD Official",
       "description": "Create drafts or publish/update native Markdown articles on Hashnode via the official GraphQL API.",
       "category": "publisher",
@@ -165,8 +165,8 @@
       "allowedDomains": [
         "gql.hashnode.com"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.hashnode-1.0.0.solomd-plugin",
-      "sha256": "599262902fee554a9daa0fb166ca66623c67e3ea5fd8c7923863759678ac05ff",
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.hashnode-1.0.1.solomd-plugin",
+      "sha256": "5fa277dbe7a94196f4cf9de0dbdf5d1b5842efcc70db0f6c56ccb251f92425c6",
       "minAppVersion": "5.7.0"
     },
     {
@@ -195,7 +195,7 @@
     {
       "id": "solomd.publisher.mastodon",
       "name": "Mastodon 发布器 (REST API Thread)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "SoloMD Official",
       "description": "Publish Markdown notes as threaded Mastodon posts with local image uploads across major Mastodon instances (Draft mode posts privately as direct/self-only).",
       "category": "publisher",
@@ -220,8 +220,8 @@
         "techhub.social",
         "mastodon.online"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.mastodon-1.0.0.solomd-plugin",
-      "sha256": "d364d64b8f3a791fbe20104a60030485e2f8a58f92f77a3f5446a7920346f0cb",
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.mastodon-1.0.1.solomd-plugin",
+      "sha256": "228a2cd4a990a3d45e4cb3296f96a276e1a7861cc7bc1947dda7de79944b714c",
       "minAppVersion": "5.7.0"
     },
     {
@@ -323,7 +323,7 @@
     {
       "id": "solomd.publisher.wechat-mp",
       "name": "微信公众号草稿箱 (WeChat MP)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "SoloMD Official",
       "description": "通过微信公众平台官方 API 自动上传封面图与正文图片，并将富文本排版推送至公众号草稿箱（需在微信后台配置 IP 白名单）。",
       "category": "publisher",
@@ -341,14 +341,14 @@
       "allowedDomains": [
         "api.weixin.qq.com"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.wechat-mp-1.0.0.solomd-plugin",
-      "sha256": "854f79e0d6f1e7b280cde16ac4e7ae473d9544199d90770174d87edd8b141373",
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.wechat-mp-1.0.1.solomd-plugin",
+      "sha256": "e9ecfbd6256be957a46f415cfaf9a78d5c59e66d7d70b8e083b7911543508966",
       "minAppVersion": "5.6.8"
     },
     {
       "id": "solomd.publisher.wordpress",
       "name": "WordPress 发布器 (WP REST v2)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "SoloMD Official",
       "description": "通过 WordPress REST API v2 + Application Password 自动上传本地图片至媒体库并创建/更新草稿或正式文章。",
       "category": "publisher",
@@ -366,8 +366,8 @@
       "allowedDomains": [
         "*.wordpress.com"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.wordpress-1.0.0.solomd-plugin",
-      "sha256": "ce772a54c6e3ca1152eed7938dc547333611266795ec97576195d11feaa5534a",
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.wordpress-1.0.1.solomd-plugin",
+      "sha256": "80b8a6e4c3c92ed1032361a31b35d79e3d6b474fe8fc70f7757166ace293db17",
       "minAppVersion": "5.6.8"
     },
     {
