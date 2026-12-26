@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "solomd.publisher.cnblogs",
   "name": "博客园发布器 (CNBlogs)",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "author": "SoloMD Official",
   "description": "通过博客园官方 MetaWeblog API 一键发布文章：自动将本地图片上传至博客园官方图床并替换副本链接，支持草稿箱模式与二次更新已有文章。",
   "category": "publisher",
