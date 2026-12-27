@@ -13,9 +13,9 @@ Official & community **Plugins + Agent Skills** repository for **SoloMD** (v5.7+
 - **Submit a Plugin (publisher / workflow / tool):** [Open Plugin Submission Form](https://github.com/zhitongblog/solomd-plugins/issues/new?template=submit-plugin.yml) or PR into `plugins/`
 - Read [CONTRIBUTING.md](./CONTRIBUTING.md) for templates, security rules, and creator credits.
 
-## Included Official Publishers (21 Total)
+## Included Official Publishers (28 Total)
 
-### Global / Overseas Platforms (13)
+### Global / Overseas Platforms (14)
 
 | Plugin ID | Platform | Channel | Highlights |
 |---|---|---|---|
@@ -24,6 +24,7 @@ Official & community **Plugins + Agent Skills** repository for **SoloMD** (v5.7+
 | `solomd.publisher.bluesky` | Bluesky | OpenAPI (AT Protocol) | App Password in OS Keychain, auto numbered thread split + up to 4 local image uploads, safe Draft preview |
 | `solomd.publisher.mastodon` | Mastodon | OpenAPI (REST API) | Multi-instance allowlist, auto numbered thread split + local media uploads, private direct Draft mode |
 | `solomd.publisher.x` | X (Twitter) | Unzoo Flow (+ Fallback) | Pre-fills post + uploads local images using real X session; Draft mode stops before posting |
+| `solomd.publisher.x-article` | X Articles (长文) | Unzoo Flow (+ Fallback) | Inspired by `baoyu-skills`: pre-fills X Premium long-form rich HTML articles into DraftEditor draft |
 | `solomd.publisher.instagram` | Instagram (INS) | Unzoo Flow (+ Fallback) | Uploads local images + pre-fills caption (2,200-char cap) using real IG session; stops on final preview for manual Share |
 | `solomd.publisher.threads` | Threads | Unzoo Flow (+ Fallback) | Pre-fills 500-char post + local images using real Threads session; stops in composer for manual Post |
 | `solomd.publisher.linkedin` | LinkedIn | Unzoo Flow (+ Fallback) | Pre-fills Feed Post (3,000-char cap) in Share dialog; Draft mode stops before posting |
@@ -33,11 +34,17 @@ Official & community **Plugins + Agent Skills** repository for **SoloMD** (v5.7+
 | `solomd.publisher.reddit` | Reddit | Unzoo Flow (+ Fallback) | Pre-fills Title & Markdown into target subreddit; **strictly manual-submit only** |
 | `solomd.publisher.hackernews` | Hacker News | Unzoo Flow (+ Fallback) | Pre-fills Show HN / Ask HN with HN's strict **80-char title cap** + plain text; **strictly manual-submit only** |
 
-### Chinese & Cross-Region Platforms (8)
+### Chinese & Cross-Region Platforms (14)
 
 | Plugin ID | Platform | Channel | Highlights |
 |---|---|---|---|
 | `solomd.publisher.wechat-mp` | 微信公众号草稿箱 | OpenAPI (Official WeChat MP) | Uploads cover + inline images via `media/uploadimg` & pushes to official Draft Box |
+| `solomd.publisher.wechat-mp-browser` | 微信公众号长文 (免白名单版) | Unzoo Flow (+ Fallback) | Inspired by `baoyu-skills`: QR login once in Unzoo, fills Title/Author/Summary/HTML & saves Draft with zero IP whitelist |
+| `solomd.publisher.wechat-mp-image-text` | 微信公众号小绿书 / 贴图 | Unzoo Flow (+ Fallback) | Inspired by `baoyu-skills`: uploads local images + fills short title/caption & saves Draft |
+| `solomd.publisher.weibo` | 微博动态 (Weibo) | Unzoo Flow (+ Fallback) | Inspired by `baoyu-skills`: fills up to 2,000-char post + uploads up to 18 local images (manual confirm) |
+| `solomd.publisher.weibo-article` | 微博头条文章 (Weibo Article) | Unzoo Flow (+ Fallback) | Inspired by `baoyu-skills`: fills Title, lead summary & rich HTML into Weibo Article ProseMirror draft |
+| `solomd.publisher.csdn` | CSDN 博客 | Unzoo Flow (+ Fallback) | Inspired by `amlei-csdn-post`: fills native Markdown into `editor.csdn.net/md/` & saves Draft |
+| `solomd.publisher.tencent-cloud` | 腾讯云开发者社区 | Unzoo Flow (+ Fallback) | Inspired by `md2wechat-skill`: fills Title & rich HTML into `#cdc-rich-editor` & saves Draft |
 | `solomd.publisher.cnblogs` | 博客园 (CNBlogs) | OpenAPI (MetaWeblog XML-RPC) | Uploads local images, supports Draft / Publish & updating existing posts |
 | `solomd.publisher.wordpress` | WordPress | OpenAPI (WP REST v2) | Application Password auth, uploads local media, Draft / Publish & update |
 | `solomd.publisher.xiaohongshu` | 小红书 (Xiaohongshu) | Unzoo (`xiaohongshu-publisher` + Flow) | Native Unzoo plugin / declarative flow with local image upload & draft stop |

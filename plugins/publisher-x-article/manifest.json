@@ -1,0 +1,40 @@
+{
+  "manifestVersion": 2,
+  "id": "solomd.publisher.x-article",
+  "name": "X Articles 长文发布器 (Unzoo · 宝玉风格)",
+  "version": "1.0.0",
+  "author": "SoloMD Official (inspired by JimLiu/baoyu-skills)",
+  "description": "Pre-fill X (Twitter) long-form Articles with rich HTML formatting into DraftEditor via Unzoo Browser using your real session (requires X Premium; draft-safe, stops before publishing).",
+  "category": "publisher",
+  "minAppVersion": "5.7.0",
+  "requiresUnzoo": true,
+  "capabilities": [
+    "doc:read",
+    "frontmatter:read",
+    "frontmatter:write",
+    "unzoo:invoke",
+    "ui:progress",
+    "ui:toast"
+  ],
+  "permissions": {
+    "allowedDomains": ["x.com", "twitter.com"],
+    "allowedUnzooPlugins": []
+  },
+  "config": {
+    "fields": []
+  },
+  "publishers": [
+    {
+      "id": "x-article",
+      "name": "X Articles (长文)",
+      "description": "Unzoo Flow · Rich HTML X Articles Draft (Draft-Safe)",
+      "transport": "unzoo-flow",
+      "flowEntry": "flows/x-article.flow.json",
+      "supportsDraft": true,
+      "supportsUpdate": false,
+      "supportsPlatformImageUpload": false,
+      "contentFormat": "html",
+      "publishUrl": "https://x.com/compose/articles"
+    }
+  ]
+}

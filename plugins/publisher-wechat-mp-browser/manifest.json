@@ -1,0 +1,48 @@
+{
+  "manifestVersion": 2,
+  "id": "solomd.publisher.wechat-mp-browser",
+  "name": "微信公众号长文草稿 (Unzoo 免白名单版)",
+  "version": "1.0.0",
+  "author": "SoloMD Official (inspired by JimLiu/baoyu-skills)",
+  "description": "借鉴宝玉 baoyu-post-to-wechat 浏览器流程：通过 Unzoo Browser 扫码一次持久复用微信公众平台登录态，无需配置 IP 白名单或 AppSecret，自动填写标题、作者、摘要与富文本正文并保存草稿箱。",
+  "category": "publisher",
+  "minAppVersion": "5.7.6",
+  "requiresUnzoo": true,
+  "capabilities": [
+    "doc:read",
+    "frontmatter:read",
+    "frontmatter:write",
+    "unzoo:invoke",
+    "ui:progress",
+    "ui:toast"
+  ],
+  "permissions": {
+    "allowedDomains": ["mp.weixin.qq.com"],
+    "allowedUnzooPlugins": []
+  },
+  "config": {
+    "fields": [
+      {
+        "key": "author",
+        "label": "默认作者名 (可选，自动填入公众号作者栏)",
+        "type": "string",
+        "required": false,
+        "placeholder": "留空则保留公众号默认设置"
+      }
+    ]
+  },
+  "publishers": [
+    {
+      "id": "wechat-mp-browser",
+      "name": "微信公众号长文 (Unzoo 免白名单)",
+      "description": "Unzoo Flow · 扫码复用登录态，自动填入标题/作者/摘要/正文并存草稿",
+      "transport": "unzoo-flow",
+      "flowEntry": "flows/wechat-mp-browser.flow.json",
+      "supportsDraft": true,
+      "supportsUpdate": false,
+      "supportsPlatformImageUpload": false,
+      "contentFormat": "html",
+      "publishUrl": "https://mp.weixin.qq.com/"
+    }
+  ]
+}

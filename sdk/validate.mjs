@@ -189,6 +189,7 @@ for (const dirName of dirs) {
           if (!Array.isArray(flow.steps) || flow.steps.length === 0) {
             fail(dirName, `${pub.flowEntry}: steps must be a non-empty array`);
           }
+          let prevSwitchedTab = false;
           for (const st of flow.steps ?? []) {
             if (!ALLOWED_FLOW_ACTIONS.has(st.action)) {
               fail(dirName, `${pub.flowEntry}: unsupported action "${st.action}" in step "${st.name}"`);
@@ -200,6 +201,17 @@ for (const dirName of dirs) {
                 fail(dirName, `${pub.flowEntry}: navigate step "${st.name}" url "${st.url}" does not match permissions.allowedDomains`);
               }
             }
+            if (st.switchToNewTab) {
+              if (prevSwitchedTab) {
+                fail(dirName, `${pub.flowEntry}: consecutive switchToNewTab steps ("${st.name}") can clobber newly opened tab — use fallbackTexts in one step instead`);
+              }
+              const ver = String(m.minAppVersion || '0.0.0').split('.').map(Number);
+              const isAtLeast576 = ver[0] > 5 || (ver[0] === 5 && (ver[1] > 7 || (ver[1] === 7 && (ver[2] || 0) >= 6)));
+              if (!isAtLeast576) {
+                fail(dirName, `${pub.flowEntry}: step "${st.name}" uses switchToNewTab and requires minAppVersion >= "5.7.6"`);
+              }
+            }
+            prevSwitchedTab = Boolean(st.switchToNewTab);
           }
         } catch (err) {
           fail(dirName, `invalid JSON in ${pub.flowEntry}: ${err.message}`);

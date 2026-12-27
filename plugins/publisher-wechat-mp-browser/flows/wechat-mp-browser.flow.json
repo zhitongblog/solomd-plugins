@@ -1,0 +1,94 @@
+{
+  "name": "wechat-mp-browser",
+  "displayName": "微信公众号（Unzoo 浏览器版）",
+  "publishUrl": "https://mp.weixin.qq.com/",
+  "loginCheck": {
+    "method": "selector_exists",
+    "pattern": "login",
+    "selector": "form.login_form, .login_frame, .login__type__container, .login__type__container__scan, #login_container, input[name='account']",
+    "message": "SoloMD + Unzoo: 请用微信扫描当前页面二维码登录公众平台，登录成功后将自动打开图文编辑器并填入草稿...",
+    "waitSeconds": 180
+  },
+  "imageRequired": false,
+  "steps": [
+    {
+      "name": "wait_creation_menu",
+      "action": "wait_for_selector",
+      "selector": ".new-creation__menu",
+      "timeoutMs": 20000
+    },
+    {
+      "name": "open_article_editor",
+      "action": "click_text",
+      "selector": ".new-creation__menu",
+      "text": "文章",
+      "useRealClick": true,
+      "switchToNewTab": true,
+      "waitAfter": 2500
+    },
+    {
+      "name": "wait_title",
+      "action": "wait_for_selector",
+      "selector": "#title",
+      "timeoutMs": 15000
+    },
+    {
+      "name": "input_title",
+      "action": "set_input_value",
+      "selector": "#title",
+      "field": "title",
+      "maxLength": 64,
+      "waitAfter": 600
+    },
+    {
+      "name": "input_author",
+      "action": "set_input_value",
+      "selector": "#author",
+      "field": "author",
+      "maxLength": 16,
+      "optional": true,
+      "waitAfter": 400
+    },
+    {
+      "name": "wait_body",
+      "action": "wait_for_selector",
+      "selector": ".rich_media_content .ProseMirror",
+      "fallbackSelectors": [
+        ".ProseMirror[contenteditable='true']"
+      ],
+      "timeoutMs": 12000
+    },
+    {
+      "name": "input_body",
+      "action": "set_contenteditable",
+      "selector": ".rich_media_content .ProseMirror",
+      "fallbackSelectors": [
+        ".ProseMirror[contenteditable='true']"
+      ],
+      "field": "html",
+      "format": "html",
+      "waitAfter": 1200
+    },
+    {
+      "name": "input_summary",
+      "action": "set_input_value",
+      "selector": "#js_description",
+      "field": "summary",
+      "maxLength": 120,
+      "optional": true,
+      "waitAfter": 500
+    },
+    {
+      "name": "save_draft",
+      "action": "click_selector",
+      "selector": "#js_submit button",
+      "fallbackSelectors": [
+        "#js_submit"
+      ],
+      "useRealClick": true,
+      "draftOnly": true,
+      "optional": true,
+      "waitAfter": 2500
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "manifestVersion": 2,
+  "id": "solomd.publisher.tencent-cloud",
+  "name": "腾讯云开发者社区发布器 (Unzoo)",
+  "version": "1.0.0",
+  "author": "SoloMD Official (inspired by geekjourneyx/md2wechat-skill)",
+  "description": "通过 Unzoo Browser 复用腾讯云开发者社区登录态，自动填入标题与富文本 HTML 正文到新版编辑器（#cdc-rich-editor）并一键存草稿。",
+  "category": "publisher",
+  "minAppVersion": "5.7.0",
+  "requiresUnzoo": true,
+  "capabilities": [
+    "doc:read",
+    "frontmatter:read",
+    "frontmatter:write",
+    "unzoo:invoke",
+    "ui:progress",
+    "ui:toast"
+  ],
+  "permissions": {
+    "allowedDomains": ["cloud.tencent.com"],
+    "allowedUnzooPlugins": []
+  },
+  "config": {
+    "fields": []
+  },
+  "publishers": [
+    {
+      "id": "tencent-cloud",
+      "name": "腾讯云开发者社区",
+      "description": "Unzoo Flow · 自动填入标题与富文本正文并保存草稿",
+      "transport": "unzoo-flow",
+      "flowEntry": "flows/tencent-cloud.flow.json",
+      "supportsDraft": true,
+      "supportsUpdate": false,
+      "supportsPlatformImageUpload": false,
+      "contentFormat": "html",
+      "publishUrl": "https://cloud.tencent.com/developer/article/write-new"
+    }
+  ]
+}

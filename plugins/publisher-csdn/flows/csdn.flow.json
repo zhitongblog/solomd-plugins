@@ -1,0 +1,57 @@
+{
+  "name": "csdn",
+  "displayName": "CSDN 博客",
+  "publishUrl": "https://editor.csdn.net/md/",
+  "loginCheck": {
+    "method": "url_contains",
+    "pattern": "passport.csdn.net",
+    "message": "SoloMD + Unzoo: 请先在当前窗口登录 CSDN，登录成功后将自动进入 Markdown 编辑器填充文章草稿...",
+    "waitSeconds": 180
+  },
+  "imageRequired": false,
+  "steps": [
+    {
+      "name": "wait_editor",
+      "action": "wait_for_selector",
+      "selector": ".editor__inner",
+      "fallbackSelectors": [
+        "pre.editor__inner[contenteditable='true']"
+      ],
+      "timeoutMs": 15000
+    },
+    {
+      "name": "input_title",
+      "action": "set_input_value",
+      "selector": "input.article-bar__title",
+      "fallbackSelectors": [
+        "input[placeholder*='请输入文章标题']",
+        ".article-bar__title input"
+      ],
+      "field": "title",
+      "maxLength": 100,
+      "optional": true,
+      "waitAfter": 600
+    },
+    {
+      "name": "input_body",
+      "action": "set_contenteditable",
+      "selector": ".editor__inner",
+      "fallbackSelectors": [
+        "pre.editor__inner[contenteditable='true']"
+      ],
+      "field": "markdown",
+      "format": "text",
+      "waitAfter": 1200
+    },
+    {
+      "name": "save_draft",
+      "action": "click_text",
+      "text": "保存草稿",
+      "elementType": "button",
+      "useRealClick": true,
+      "draftOnly": true,
+      "optional": true,
+      "waitAfter": 2000
+    }
+  ]
+}

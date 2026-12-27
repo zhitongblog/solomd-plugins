@@ -1,0 +1,88 @@
+{
+  "name": "wechat-mp-image-text",
+  "displayName": "微信公众号小绿书/贴图",
+  "publishUrl": "https://mp.weixin.qq.com/",
+  "loginCheck": {
+    "method": "selector_exists",
+    "pattern": "login",
+    "selector": "form.login_form, .login_frame, .login__type__container, .login__type__container__scan, #login_container, input[name='account']",
+    "message": "SoloMD + Unzoo: 请用微信扫描当前页面二维码登录公众平台，登录成功后将自动进入小绿书/贴图编辑器并上传配图...",
+    "waitSeconds": 180
+  },
+  "imageRequired": true,
+  "steps": [
+    {
+      "name": "wait_creation_menu",
+      "action": "wait_for_selector",
+      "selector": ".new-creation__menu",
+      "timeoutMs": 20000
+    },
+    {
+      "name": "open_image_text_editor",
+      "action": "click_text",
+      "selector": ".new-creation__menu",
+      "text": "贴图",
+      "fallbackTexts": ["图文"],
+      "excludeText": ["写新图文", "图文消息"],
+      "useRealClick": true,
+      "switchToNewTab": true,
+      "waitAfter": 2500
+    },
+    {
+      "name": "wait_file_input",
+      "action": "wait_for_selector",
+      "selector": ".js_upload_btn_container input[type='file']",
+      "fallbackSelectors": [
+        "input[type='file'][multiple][accept*='image']",
+        "input[type='file'][accept*='image']",
+        "input[type='file']"
+      ],
+      "timeoutMs": 15000
+    },
+    {
+      "name": "upload_images",
+      "action": "upload_file",
+      "selector": ".js_upload_btn_container input[type='file']",
+      "fallbackSelectors": [
+        "input[type='file'][multiple][accept*='image']",
+        "input[type='file'][accept*='image']",
+        "input[type='file']"
+      ],
+      "waitAfter": 3000
+    },
+    {
+      "name": "input_title",
+      "action": "set_input_value",
+      "selector": "#title",
+      "field": "title",
+      "maxLength": 20,
+      "optional": true,
+      "waitAfter": 600
+    },
+    {
+      "name": "input_content",
+      "action": "set_contenteditable",
+      "selector": ".ProseMirror[contenteditable='true']",
+      "fallbackSelectors": [
+        ".js_pmEditorArea .ProseMirror[contenteditable='true']",
+        ".js_pmEditorArea [contenteditable='true']"
+      ],
+      "field": "plainText",
+      "format": "html_paragraphs",
+      "maxLength": 1000,
+      "waitAfter": 1000
+    },
+    {
+      "name": "save_draft",
+      "action": "click_selector",
+      "selector": "#js_submit button",
+      "fallbackSelectors": [
+        "#js_submit"
+      ],
+      "useRealClick": true,
+      "draftOnly": true,
+      "optional": true,
+      "waitAfter": 2500
+    }
+  ]
+}

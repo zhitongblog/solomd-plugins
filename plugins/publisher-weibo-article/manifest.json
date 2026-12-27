@@ -1,0 +1,40 @@
+{
+  "manifestVersion": 2,
+  "id": "solomd.publisher.weibo-article",
+  "name": "微博头条文章发布器 (Weibo Article · Unzoo)",
+  "version": "1.0.0",
+  "author": "SoloMD Official (inspired by JimLiu/baoyu-skills)",
+  "description": "借鉴宝玉 baoyu-post-to-weibo 头条文章流程：通过 Unzoo Browser 自动填入标题、导语摘要及富文本 HTML 正文到微博头条文章编辑器，停在草稿页供设置封面后发布。",
+  "category": "publisher",
+  "minAppVersion": "5.7.0",
+  "requiresUnzoo": true,
+  "capabilities": [
+    "doc:read",
+    "frontmatter:read",
+    "frontmatter:write",
+    "unzoo:invoke",
+    "ui:progress",
+    "ui:toast"
+  ],
+  "permissions": {
+    "allowedDomains": ["card.weibo.com", "weibo.com"],
+    "allowedUnzooPlugins": []
+  },
+  "config": {
+    "fields": []
+  },
+  "publishers": [
+    {
+      "id": "weibo-article",
+      "name": "微博头条文章 (Weibo Article)",
+      "description": "Unzoo Flow · 自动填充头条文章标题、导语与富文本正文",
+      "transport": "unzoo-flow",
+      "flowEntry": "flows/weibo-article.flow.json",
+      "supportsDraft": true,
+      "supportsUpdate": false,
+      "supportsPlatformImageUpload": false,
+      "contentFormat": "html",
+      "publishUrl": "https://card.weibo.com/article/v3/editor"
+    }
+  ]
+}

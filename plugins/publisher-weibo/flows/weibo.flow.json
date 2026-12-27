@@ -1,0 +1,47 @@
+{
+  "name": "weibo",
+  "displayName": "微博动态",
+  "publishUrl": "https://weibo.com/",
+  "loginCheck": {
+    "method": "url_contains",
+    "pattern": "login",
+    "message": "SoloMD + Unzoo: 请先在当前窗口登录微博，登录成功后将自动填充微博正文与配图...",
+    "waitSeconds": 180
+  },
+  "imageRequired": false,
+  "steps": [
+    {
+      "name": "wait_editor",
+      "action": "wait_for_selector",
+      "selector": "textarea[placeholder*='有什么新鲜事']",
+      "fallbackSelectors": [
+        "textarea[placeholder*='新鲜事']",
+        "#homeWrap textarea"
+      ],
+      "timeoutMs": 15000
+    },
+    {
+      "name": "input_text",
+      "action": "set_input_value",
+      "selector": "textarea[placeholder*='有什么新鲜事']",
+      "fallbackSelectors": [
+        "textarea[placeholder*='新鲜事']",
+        "#homeWrap textarea"
+      ],
+      "field": "plainText",
+      "maxLength": 2000,
+      "waitAfter": 800
+    },
+    {
+      "name": "upload_images",
+      "action": "upload_file",
+      "selector": "#homeWrap input[type='file'][accept*='image']",
+      "fallbackSelectors": [
+        "input[type='file'][accept*='image']",
+        "#homeWrap input[type='file']"
+      ],
+      "optional": true,
+      "waitAfter": 2500
+    }
+  ]
+}

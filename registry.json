@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-27T01:14:53.664Z",
+  "updatedAt": "2026-12-27T01:56:44.128Z",
   "plugins": [
     {
       "id": "solomd.publisher.bluesky",
@@ -23,7 +23,7 @@
       "allowedDomains": [
         "bsky.social"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.bluesky-1.0.1.solomd-plugin",
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.bluesky-1.0.1.solomd-plugin",
       "sha256": "416b2df566b49d53dcb55ca5ada42308a44197b828c39537941932a613d9f5f9",
       "minAppVersion": "5.7.0"
     },
@@ -48,9 +48,33 @@
       "allowedDomains": [
         "rpc.cnblogs.com"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.cnblogs-1.0.3.solomd-plugin",
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.cnblogs-1.0.3.solomd-plugin",
       "sha256": "c88fe9f96116d6eb30388387b63a58bb1f32b890023a79e15e30b280f9fae981",
       "minAppVersion": "5.6.8"
+    },
+    {
+      "id": "solomd.publisher.csdn",
+      "name": "CSDN 博客发布器 (Markdown · Unzoo)",
+      "version": "1.0.0",
+      "author": "SoloMD Official (inspired by amlei/amlei-skills)",
+      "description": "通过 Unzoo Browser 复用 CSDN 真实登录态，直连 CSDN 官方 Markdown 编辑器（editor.csdn.net/md/）自动填入标题与原生 Markdown 正文并保存草稿，免逆向接口防风控。",
+      "category": "publisher",
+      "requiresUnzoo": true,
+      "capabilities": [
+        "doc:read",
+        "frontmatter:read",
+        "frontmatter:write",
+        "unzoo:invoke",
+        "ui:progress",
+        "ui:toast"
+      ],
+      "allowedDomains": [
+        "editor.csdn.net",
+        "blog.csdn.net"
+      ],
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.csdn-1.0.0.solomd-plugin",
+      "sha256": "1bd9f96f92a80af963ddf12e6da478b031736a34923e9148f141caef47b7c1a5",
+      "minAppVersion": "5.7.6"
     },
     {
       "id": "solomd.publisher.devto",
@@ -72,7 +96,7 @@
       "allowedDomains": [
         "dev.to"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.devto-1.0.1.solomd-plugin",
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.devto-1.0.1.solomd-plugin",
       "sha256": "b62fd31ed84fc7c85683119958bc661fd353bd1295a3299eaea766aae9de3d88",
       "minAppVersion": "5.7.0"
     },
@@ -95,7 +119,7 @@
       "allowedDomains": [
         "fanqienovel.com"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.fanqie-1.0.0.solomd-plugin",
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.fanqie-1.0.0.solomd-plugin",
       "sha256": "8295200299dd0a14f6e93f38a3a53d8d5aa7064c534f87236d929171de3a753a",
       "minAppVersion": "5.6.8"
     },
@@ -118,7 +142,7 @@
       "allowedDomains": [
         "*.ghost.io"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.ghost-1.0.0.solomd-plugin",
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.ghost-1.0.0.solomd-plugin",
       "sha256": "853ffa56d64a39c616ddede5a9299b7417a5115f35943aea5b8a370858e6e308",
       "minAppVersion": "5.7.0"
     },
@@ -141,7 +165,7 @@
       "allowedDomains": [
         "news.ycombinator.com"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.hackernews-1.0.0.solomd-plugin",
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.hackernews-1.0.0.solomd-plugin",
       "sha256": "22866f771cb8ba6cf4e408da45a0d0cb7036e902fdc57704533e0f7a949e5652",
       "minAppVersion": "5.7.0"
     },
@@ -165,7 +189,7 @@
       "allowedDomains": [
         "gql.hashnode.com"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.hashnode-1.0.1.solomd-plugin",
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.hashnode-1.0.1.solomd-plugin",
       "sha256": "5fa277dbe7a94196f4cf9de0dbdf5d1b5842efcc70db0f6c56ccb251f92425c6",
       "minAppVersion": "5.7.0"
     },
@@ -190,7 +214,7 @@
         "www.instagram.com",
         "instagram.com"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.instagram-1.0.0.solomd-plugin",
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.instagram-1.0.0.solomd-plugin",
       "sha256": "b0fa50d4df09202e16d3309148417e79c5dd2a81a15d76b8c780cbfa9ccde027",
       "minAppVersion": "5.7.0"
     },
@@ -213,7 +237,7 @@
       "allowedDomains": [
         "juejin.cn"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.juejin-1.0.0.solomd-plugin",
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.juejin-1.0.0.solomd-plugin",
       "sha256": "a9c6b5cf90f63d0ce0041d68fbcb7e950acb12e780c55ff967f7de4584292e4c",
       "minAppVersion": "5.6.8"
     },
@@ -237,7 +261,7 @@
         "www.linkedin.com",
         "linkedin.com"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.linkedin-1.0.0.solomd-plugin",
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.linkedin-1.0.0.solomd-plugin",
       "sha256": "dcc7820463b91416615e0bb50989cf1f1c8db0910e35d411ab664950662a0651",
       "minAppVersion": "5.7.0"
     },
@@ -269,7 +293,7 @@
         "techhub.social",
         "mastodon.online"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.mastodon-1.0.1.solomd-plugin",
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.mastodon-1.0.1.solomd-plugin",
       "sha256": "228a2cd4a990a3d45e4cb3296f96a276e1a7861cc7bc1947dda7de79944b714c",
       "minAppVersion": "5.7.0"
     },
@@ -292,7 +316,7 @@
       "allowedDomains": [
         "medium.com"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.medium-1.0.0.solomd-plugin",
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.medium-1.0.0.solomd-plugin",
       "sha256": "6e72dd72fcaae8329722611a43bd5f9ba7c28574153ac3a80da1d84e981eadf7",
       "minAppVersion": "5.7.0"
     },
@@ -317,7 +341,7 @@
         "reddit.com",
         "old.reddit.com"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.reddit-1.0.0.solomd-plugin",
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.reddit-1.0.0.solomd-plugin",
       "sha256": "5302712622db1cd6f218574cebf5146f75eee6d2981dcfdb5727fe8b78d0745a",
       "minAppVersion": "5.7.0"
     },
@@ -341,8 +365,31 @@
         "substack.com",
         "*.substack.com"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.substack-1.0.0.solomd-plugin",
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.substack-1.0.0.solomd-plugin",
       "sha256": "cf560448cd75113821bdb43abc598df4e30735b97d54872001f287efc95a1ac4",
+      "minAppVersion": "5.7.0"
+    },
+    {
+      "id": "solomd.publisher.tencent-cloud",
+      "name": "腾讯云开发者社区发布器 (Unzoo)",
+      "version": "1.0.0",
+      "author": "SoloMD Official (inspired by geekjourneyx/md2wechat-skill)",
+      "description": "通过 Unzoo Browser 复用腾讯云开发者社区登录态，自动填入标题与富文本 HTML 正文到新版编辑器（#cdc-rich-editor）并一键存草稿。",
+      "category": "publisher",
+      "requiresUnzoo": true,
+      "capabilities": [
+        "doc:read",
+        "frontmatter:read",
+        "frontmatter:write",
+        "unzoo:invoke",
+        "ui:progress",
+        "ui:toast"
+      ],
+      "allowedDomains": [
+        "cloud.tencent.com"
+      ],
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.tencent-cloud-1.0.0.solomd-plugin",
+      "sha256": "f55b13ea6e19e3d121d61a9b17b572fc61d1beb79a19756ea231907f9196e512",
       "minAppVersion": "5.7.0"
     },
     {
@@ -368,7 +415,7 @@
         "www.threads.net",
         "threads.net"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.threads-1.0.0.solomd-plugin",
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.threads-1.0.0.solomd-plugin",
       "sha256": "9879dac5abcac91fb8704f9c289f9c54706dda71367c00e7df9928b7ca7184f6",
       "minAppVersion": "5.7.0"
     },
@@ -392,7 +439,7 @@
       "allowedDomains": [
         "mp.toutiao.com"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.toutiao-1.0.0.solomd-plugin",
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.toutiao-1.0.0.solomd-plugin",
       "sha256": "d1e88004d1e7641f267e81e8424f28def69d7a88a7072cc240086ac7bb746756",
       "minAppVersion": "5.6.8"
     },
@@ -417,9 +464,105 @@
       "allowedDomains": [
         "api.weixin.qq.com"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.wechat-mp-1.0.1.solomd-plugin",
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.wechat-mp-1.0.1.solomd-plugin",
       "sha256": "e9ecfbd6256be957a46f415cfaf9a78d5c59e66d7d70b8e083b7911543508966",
       "minAppVersion": "5.6.8"
+    },
+    {
+      "id": "solomd.publisher.wechat-mp-browser",
+      "name": "微信公众号长文草稿 (Unzoo 免白名单版)",
+      "version": "1.0.0",
+      "author": "SoloMD Official (inspired by JimLiu/baoyu-skills)",
+      "description": "借鉴宝玉 baoyu-post-to-wechat 浏览器流程：通过 Unzoo Browser 扫码一次持久复用微信公众平台登录态，无需配置 IP 白名单或 AppSecret，自动填写标题、作者、摘要与富文本正文并保存草稿箱。",
+      "category": "publisher",
+      "requiresUnzoo": true,
+      "capabilities": [
+        "doc:read",
+        "frontmatter:read",
+        "frontmatter:write",
+        "unzoo:invoke",
+        "ui:progress",
+        "ui:toast"
+      ],
+      "allowedDomains": [
+        "mp.weixin.qq.com"
+      ],
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.wechat-mp-browser-1.0.0.solomd-plugin",
+      "sha256": "d3e71740405b4141dc5941e26764bb17cbf10339488937a7798add2a241ff9ce",
+      "minAppVersion": "5.7.6"
+    },
+    {
+      "id": "solomd.publisher.wechat-mp-image-text",
+      "name": "微信公众号小绿书 / 贴图 (Unzoo)",
+      "version": "1.0.0",
+      "author": "SoloMD Official (inspired by JimLiu/baoyu-skills)",
+      "description": "借鉴宝玉 baoyu-post-to-wechat 小绿书（贴图）流程：通过 Unzoo Browser 批量直传本地多图，自动填入 20 字短标题与 1,000 字以内图文文案并存为草稿。",
+      "category": "publisher",
+      "requiresUnzoo": true,
+      "capabilities": [
+        "doc:read",
+        "frontmatter:read",
+        "frontmatter:write",
+        "assets:read",
+        "unzoo:invoke",
+        "ui:progress",
+        "ui:toast"
+      ],
+      "allowedDomains": [
+        "mp.weixin.qq.com"
+      ],
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.wechat-mp-image-text-1.0.0.solomd-plugin",
+      "sha256": "e911fe41a27d70dea24358c54f4728332ef5510d9433eb83d04e5e8ac2032c4e",
+      "minAppVersion": "5.7.6"
+    },
+    {
+      "id": "solomd.publisher.weibo",
+      "name": "微博动态发布器 (Weibo · Unzoo)",
+      "version": "1.0.0",
+      "author": "SoloMD Official (inspired by JimLiu/baoyu-skills)",
+      "description": "复用 Unzoo Browser 真实微博登录态，自动填入微博正文（最多 2,000 字）并批量上传本地配图（最多 18 张），停在发布框内人工复核后点击发送，防风控零误发。",
+      "category": "publisher",
+      "requiresUnzoo": true,
+      "capabilities": [
+        "doc:read",
+        "frontmatter:read",
+        "frontmatter:write",
+        "assets:read",
+        "unzoo:invoke",
+        "ui:progress",
+        "ui:toast"
+      ],
+      "allowedDomains": [
+        "weibo.com",
+        "www.weibo.com"
+      ],
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.weibo-1.0.0.solomd-plugin",
+      "sha256": "28d208dad848778ee3bf250a22ee2689c8db6de9bb69b416e1b90ddb0f79bbea",
+      "minAppVersion": "5.7.0"
+    },
+    {
+      "id": "solomd.publisher.weibo-article",
+      "name": "微博头条文章发布器 (Weibo Article · Unzoo)",
+      "version": "1.0.0",
+      "author": "SoloMD Official (inspired by JimLiu/baoyu-skills)",
+      "description": "借鉴宝玉 baoyu-post-to-weibo 头条文章流程：通过 Unzoo Browser 自动填入标题、导语摘要及富文本 HTML 正文到微博头条文章编辑器，停在草稿页供设置封面后发布。",
+      "category": "publisher",
+      "requiresUnzoo": true,
+      "capabilities": [
+        "doc:read",
+        "frontmatter:read",
+        "frontmatter:write",
+        "unzoo:invoke",
+        "ui:progress",
+        "ui:toast"
+      ],
+      "allowedDomains": [
+        "card.weibo.com",
+        "weibo.com"
+      ],
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.weibo-article-1.0.0.solomd-plugin",
+      "sha256": "6827b0034be926632ae8bd22ad96d5b591c56ae6873f76cb8b9db4d530345850",
+      "minAppVersion": "5.7.0"
     },
     {
       "id": "solomd.publisher.wordpress",
@@ -442,7 +585,7 @@
       "allowedDomains": [
         "*.wordpress.com"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.wordpress-1.0.1.solomd-plugin",
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.wordpress-1.0.1.solomd-plugin",
       "sha256": "80b8a6e4c3c92ed1032361a31b35d79e3d6b474fe8fc70f7757166ace293db17",
       "minAppVersion": "5.6.8"
     },
@@ -467,8 +610,32 @@
         "x.com",
         "twitter.com"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.x-1.0.0.solomd-plugin",
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.x-1.0.0.solomd-plugin",
       "sha256": "d0b7fd5ee07ed87e16efb2c0a01ca8ab3e643a84fbe6f7e0d75c2ce041da25d9",
+      "minAppVersion": "5.7.0"
+    },
+    {
+      "id": "solomd.publisher.x-article",
+      "name": "X Articles 长文发布器 (Unzoo · 宝玉风格)",
+      "version": "1.0.0",
+      "author": "SoloMD Official (inspired by JimLiu/baoyu-skills)",
+      "description": "Pre-fill X (Twitter) long-form Articles with rich HTML formatting into DraftEditor via Unzoo Browser using your real session (requires X Premium; draft-safe, stops before publishing).",
+      "category": "publisher",
+      "requiresUnzoo": true,
+      "capabilities": [
+        "doc:read",
+        "frontmatter:read",
+        "frontmatter:write",
+        "unzoo:invoke",
+        "ui:progress",
+        "ui:toast"
+      ],
+      "allowedDomains": [
+        "x.com",
+        "twitter.com"
+      ],
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.x-article-1.0.0.solomd-plugin",
+      "sha256": "91471dcc6986f2aa6b2a272ea4a8d959d234f90c579b94a4008072208a967dd6",
       "minAppVersion": "5.7.0"
     },
     {
@@ -491,7 +658,7 @@
       "allowedDomains": [
         "creator.xiaohongshu.com"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.xiaohongshu-1.0.0.solomd-plugin",
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.xiaohongshu-1.0.0.solomd-plugin",
       "sha256": "101600a624c3039b451319418e0ae0b6e715fc8f2d954cb9e2b831e2ffa89256",
       "minAppVersion": "5.6.8"
     },
@@ -514,7 +681,7 @@
       "allowedDomains": [
         "zhuanlan.zhihu.com"
       ],
-      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.zhihu-1.0.0.solomd-plugin",
+      "downloadUrl": "https://plugins.solomd.app/packages/solomd.publisher.zhihu-1.0.0.solomd-plugin",
       "sha256": "604ab665c4cea9bfcbb17b92ed0a45ec8f7520743e4339524c112b2cf9688c7e",
       "minAppVersion": "5.6.8"
     }

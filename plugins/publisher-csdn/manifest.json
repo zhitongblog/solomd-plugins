@@ -1,0 +1,40 @@
+{
+  "manifestVersion": 2,
+  "id": "solomd.publisher.csdn",
+  "name": "CSDN 博客发布器 (Markdown · Unzoo)",
+  "version": "1.0.0",
+  "author": "SoloMD Official (inspired by amlei/amlei-skills)",
+  "description": "通过 Unzoo Browser 复用 CSDN 真实登录态，直连 CSDN 官方 Markdown 编辑器（editor.csdn.net/md/）自动填入标题与原生 Markdown 正文并保存草稿，免逆向接口防风控。",
+  "category": "publisher",
+  "minAppVersion": "5.7.6",
+  "requiresUnzoo": true,
+  "capabilities": [
+    "doc:read",
+    "frontmatter:read",
+    "frontmatter:write",
+    "unzoo:invoke",
+    "ui:progress",
+    "ui:toast"
+  ],
+  "permissions": {
+    "allowedDomains": ["editor.csdn.net", "blog.csdn.net"],
+    "allowedUnzooPlugins": []
+  },
+  "config": {
+    "fields": []
+  },
+  "publishers": [
+    {
+      "id": "csdn",
+      "name": "CSDN 博客",
+      "description": "Unzoo Flow · 自动填入 CSDN Markdown 编辑器并保存草稿",
+      "transport": "unzoo-flow",
+      "flowEntry": "flows/csdn.flow.json",
+      "supportsDraft": true,
+      "supportsUpdate": false,
+      "supportsPlatformImageUpload": false,
+      "contentFormat": "markdown",
+      "publishUrl": "https://editor.csdn.net/md/"
+    }
+  ]
+}

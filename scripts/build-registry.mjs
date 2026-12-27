@@ -23,7 +23,7 @@ const DIST_DIR = path.join(ROOT, 'dist');
 const PACKAGES_DIR = path.join(DIST_DIR, 'packages');
 const DIST_SKILLS_DIR = path.join(DIST_DIR, 'skills');
 
-const BASE_URL = (process.env.PUBLIC_BASE_URL || 'https://solomd-plugins.pages.dev').replace(/\/+$/, '');
+const BASE_URL = (process.env.PUBLIC_BASE_URL || 'https://plugins.solomd.app').replace(/\/+$/, '');
 
 // Standard IEEE 802.3 CRC-32 lookup table
 const CRC32_TABLE = new Uint32Array(256);

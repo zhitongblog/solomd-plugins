@@ -1,0 +1,58 @@
+{
+  "name": "tencent-cloud",
+  "displayName": "腾讯云开发者社区",
+  "publishUrl": "https://cloud.tencent.com/developer/article/write-new",
+  "loginCheck": {
+    "method": "url_contains",
+    "pattern": "/login",
+    "message": "SoloMD + Unzoo: 请先在当前窗口登录腾讯云开发者社区，登录成功后将自动填入文章并保存草稿...",
+    "waitSeconds": 180
+  },
+  "imageRequired": false,
+  "steps": [
+    {
+      "name": "wait_editor",
+      "action": "wait_for_selector",
+      "selector": "#cdc-rich-editor[contenteditable='true']",
+      "fallbackSelectors": [
+        "#cdc-rich-editor [contenteditable='true']",
+        ".cdc-editor-content [contenteditable='true']"
+      ],
+      "timeoutMs": 15000
+    },
+    {
+      "name": "input_title",
+      "action": "set_input_value",
+      "selector": "textarea[placeholder*='请输入标题']",
+      "fallbackSelectors": [
+        "input[placeholder*='请输入标题']"
+      ],
+      "field": "title",
+      "maxLength": 80,
+      "optional": true,
+      "waitAfter": 600
+    },
+    {
+      "name": "input_body",
+      "action": "set_contenteditable",
+      "selector": "#cdc-rich-editor[contenteditable='true']",
+      "fallbackSelectors": [
+        "#cdc-rich-editor [contenteditable='true']",
+        ".cdc-editor-content [contenteditable='true']"
+      ],
+      "field": "html",
+      "format": "html",
+      "waitAfter": 1200
+    },
+    {
+      "name": "save_draft",
+      "action": "click_text",
+      "text": "存草稿",
+      "elementType": "button",
+      "useRealClick": true,
+      "draftOnly": true,
+      "optional": true,
+      "waitAfter": 2000
+    }
+  ]
+}

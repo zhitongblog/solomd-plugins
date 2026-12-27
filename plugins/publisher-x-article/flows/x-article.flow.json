@@ -1,0 +1,77 @@
+{
+  "name": "x-article",
+  "displayName": "X Articles",
+  "publishUrl": "https://x.com/compose/articles",
+  "loginCheck": {
+    "method": "url_contains",
+    "pattern": "login",
+    "message": "SoloMD + Unzoo: Please sign in to X (Premium account required for Articles) — SoloMD will automatically fill your X Article draft...",
+    "waitSeconds": 180
+  },
+  "imageRequired": false,
+  "steps": [
+    {
+      "name": "click_write_article",
+      "action": "click_selector",
+      "selector": "[data-testid='empty_state_button_text']",
+      "fallbackSelectors": [
+        "button[aria-label='Write']",
+        "a[aria-label='Write']",
+        "button[aria-label='create']",
+        "button[aria-label='Create']",
+        "button[aria-label='创建']",
+        "button[aria-label='撰写']",
+        "a[href^='/compose/articles/edit']"
+      ],
+      "useRealClick": true,
+      "optional": true,
+      "waitAfter": 1800
+    },
+    {
+      "name": "wait_title",
+      "action": "wait_for_selector",
+      "selector": "textarea[name='Article Title']",
+      "fallbackSelectors": [
+        "textarea[placeholder='Add a title']",
+        "textarea[placeholder='添加标题']",
+        "textarea[placeholder='タイトルを追加']",
+        "textarea[placeholder='제목 추가']"
+      ],
+      "timeoutMs": 15000
+    },
+    {
+      "name": "input_title",
+      "action": "set_input_value",
+      "selector": "textarea[name='Article Title']",
+      "fallbackSelectors": [
+        "textarea[placeholder='Add a title']",
+        "textarea[placeholder='添加标题']",
+        "textarea[placeholder='タイトルを追加']",
+        "textarea[placeholder='제목 추가']"
+      ],
+      "field": "title",
+      "maxLength": 140,
+      "waitAfter": 700
+    },
+    {
+      "name": "wait_body",
+      "action": "wait_for_selector",
+      "selector": ".DraftEditor-editorContainer .public-DraftEditor-content",
+      "fallbackSelectors": [
+        ".DraftEditor-editorContainer [contenteditable='true']"
+      ],
+      "timeoutMs": 10000
+    },
+    {
+      "name": "input_body",
+      "action": "set_contenteditable",
+      "selector": ".DraftEditor-editorContainer .public-DraftEditor-content",
+      "fallbackSelectors": [
+        ".DraftEditor-editorContainer [contenteditable='true']"
+      ],
+      "field": "html",
+      "format": "html",
+      "waitAfter": 1500
+    }
+  ]
+}

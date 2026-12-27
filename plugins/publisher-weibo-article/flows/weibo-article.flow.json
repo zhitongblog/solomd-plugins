@@ -1,0 +1,71 @@
+{
+  "name": "weibo-article",
+  "displayName": "微博头条文章",
+  "publishUrl": "https://card.weibo.com/article/v3/editor",
+  "loginCheck": {
+    "method": "url_contains",
+    "pattern": "passport.weibo.com",
+    "message": "SoloMD + Unzoo: 请先在当前窗口登录微博，登录成功后将自动进入头条文章编辑器填充内容...",
+    "waitSeconds": 180
+  },
+  "imageRequired": false,
+  "steps": [
+    {
+      "name": "click_write_article",
+      "action": "click_text",
+      "text": "写文章",
+      "useRealClick": true,
+      "optional": true,
+      "waitAfter": 1500
+    },
+    {
+      "name": "wait_title",
+      "action": "wait_for_selector",
+      "selector": "textarea[placeholder*='请输入标题']",
+      "fallbackSelectors": [
+        "input[placeholder*='请输入标题']"
+      ],
+      "timeoutMs": 15000
+    },
+    {
+      "name": "input_title",
+      "action": "set_input_value",
+      "selector": "textarea[placeholder*='请输入标题']",
+      "fallbackSelectors": [
+        "input[placeholder*='请输入标题']"
+      ],
+      "field": "title",
+      "maxLength": 64,
+      "waitAfter": 600
+    },
+    {
+      "name": "input_summary",
+      "action": "set_input_value",
+      "selector": "textarea[placeholder*='导语']",
+      "field": "summary",
+      "maxLength": 140,
+      "optional": true,
+      "waitAfter": 600
+    },
+    {
+      "name": "wait_body",
+      "action": "wait_for_selector",
+      "selector": ".ProseMirror[contenteditable='true']",
+      "fallbackSelectors": [
+        "div[contenteditable='true']"
+      ],
+      "timeoutMs": 10000
+    },
+    {
+      "name": "input_body",
+      "action": "set_contenteditable",
+      "selector": ".ProseMirror[contenteditable='true']",
+      "fallbackSelectors": [
+        "div[contenteditable='true']"
+      ],
+      "field": "html",
+      "format": "html",
+      "waitAfter": 1500
+    }
+  ]
+}
