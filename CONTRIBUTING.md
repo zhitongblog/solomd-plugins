@@ -4,6 +4,17 @@
 
 ---
 
+## 0. 最快上手方式：脚手架 + AI 3 分钟生成
+
+1. 运行交互式脚手架 30 秒生成目录骨架：
+   ```bash
+   npm run create
+   ```
+2. 直接把 [AI_PLUGIN_PROMPT.md](./AI_PLUGIN_PROMPT.md) 里的提示词模板粘贴给 Cursor / Claude Code / Antigravity，附上平台 API 文档或编辑器 DOM，3 分钟即可生成合规插件或 Skill。
+3. 不知道做什么？去 [WANTED.md](./WANTED.md) 挑一个高票缺口平台（语雀 / 飞书 / Notion / B 站 / 简书 / Telegraph 等）直接认领！
+
+---
+
 ## 1. 提交 Agent Skill（门槛最低：1 个 YAML 文件）
 
 1. 在 `skills/` 目录下新建 `<your-skill-slug>.yml`（例如 `skills/12-wechat-polish.yml`）。

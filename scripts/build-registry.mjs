@@ -160,11 +160,37 @@ for (const dirName of dirs) {
   fs.writeFileSync(archivePath, buf);
   const sha256 = crypto.createHash('sha256').update(buf).digest('hex');
 
+  const safeHomepage = (() => {
+    if (typeof manifest.homepage !== 'string' || !manifest.homepage.trim()) return undefined;
+    try {
+      const u = new URL(manifest.homepage.trim());
+      if (u.protocol !== 'https:' || u.username || u.password) return undefined;
+      const host = u.hostname.toLowerCase().replace(/\.+$/, '');
+      if (
+        !host ||
+        !host.includes('.') ||
+        host === 'localhost' ||
+        host.endsWith('.localhost') ||
+        host.endsWith('.local') ||
+        host.endsWith('.internal') ||
+        host.startsWith('[') ||
+        host.includes(':') ||
+        /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host)
+      ) {
+        return undefined;
+      }
+      return u.toString();
+    } catch {
+      return undefined;
+    }
+  })();
+
   entries.push({
     id: manifest.id,
     name: manifest.name,
     version: manifest.version,
     author: manifest.author || 'SoloMD Official',
+    ...(safeHomepage ? { homepage: safeHomepage } : {}),
     description: manifest.description || '',
     category: manifest.category || 'publisher',
     requiresUnzoo: Boolean(manifest.requiresUnzoo),

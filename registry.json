@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-27T01:56:44.128Z",
+  "updatedAt": "2026-12-27T03:57:06.095Z",
   "plugins": [
     {
       "id": "solomd.publisher.bluesky",

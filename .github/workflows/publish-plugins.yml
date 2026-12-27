@@ -1,10 +1,13 @@
-name: Build & Publish SoloMD Plugins
+name: Validate, Build & Publish SoloMD Plugins
 
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   validate-and-build:
@@ -14,14 +17,40 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Validate all plugin manifests & flows
+      - name: Validate all plugin manifests, scripts, flows & Agent Skills
         run: node sdk/validate.mjs
-      - name: Build .solomd-plugin archives & registry.json
+      - name: Build deterministic .solomd-plugin archives & registry.json
         env:
           PUBLIC_BASE_URL: https://plugins.solomd.app
         run: node scripts/build-registry.mjs
+      - name: Verify registry.json & skills-registry.json are valid JSON
+        run: |
+          node -e "
+            const fs = require('fs');
+            const p = JSON.parse(fs.readFileSync('dist/registry.json', 'utf8'));
+            const s = JSON.parse(fs.readFileSync('dist/skills-registry.json', 'utf8'));
+            if (!Array.isArray(p.plugins) || p.plugins.length === 0) process.exit(1);
+            if (!Array.isArray(s.skills) || s.skills.length === 0) process.exit(1);
+            console.log('Verified:', p.plugins.length, 'plugins,', s.skills.length, 'skills');
+          "
       - name: Upload built registry artifact
         uses: actions/upload-artifact@v4
         with:
           name: solomd-plugins-dist
           path: dist/
+
+  deploy-cloudflare-pages:
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    needs: validate-and-build
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: solomd-plugins-dist
+          path: dist
+      - name: Deploy dist/ to Cloudflare Pages (plugins.solomd.app)
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        run: npx --yes wrangler@3 pages deploy dist --project-name solomd-plugins --branch main

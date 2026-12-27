@@ -3,15 +3,18 @@
 Official & community **Plugins + Agent Skills** repository for **SoloMD** (v5.7+) — decoupled from the main SoloMD desktop app so global & Chinese social/blog publishers and AI Agent Skills update independently within minutes.
 
 - **Web Marketplace & Creator Recruitment:** https://solomd.app/plugins/ (中文: https://solomd.app/zh/plugins/)
-- **Live Registry Index:** https://solomd-plugins.pages.dev/
-- **Plugins JSON:** `https://solomd-plugins.pages.dev/registry.json`
-- **Skills JSON:** `https://solomd-plugins.pages.dev/skills-registry.json`
+- **Live Registry Index:** https://plugins.solomd.app/
+- **Plugins JSON:** `https://plugins.solomd.app/registry.json`
+- **Skills JSON:** `https://plugins.solomd.app/skills-registry.json`
 
 ## Call for Plugin & Skill Creators / 招募插件与 Skill 创作者
 
+- **30-Second Scaffolder:** run `npm run create` to generate a plugin or single-YAML Agent Skill skeleton
+- **3-Minute AI Creation Guide:** copy-paste prompts for Cursor / Claude Code / Antigravity in [AI_PLUGIN_PROMPT.md](./AI_PLUGIN_PROMPT.md)
+- **Wanted Bounty List (认领悬赏榜):** browse high-demand missing platforms & skills in [WANTED.md](./WANTED.md)
 - **Submit an Agent Skill (single `.yml` file!):** [Open Skill Submission Form](https://github.com/zhitongblog/solomd-plugins/issues/new?template=submit-skill.yml) or PR into `skills/`
 - **Submit a Plugin (publisher / workflow / tool):** [Open Plugin Submission Form](https://github.com/zhitongblog/solomd-plugins/issues/new?template=submit-plugin.yml) or PR into `plugins/`
-- Read [CONTRIBUTING.md](./CONTRIBUTING.md) for templates, security rules, and creator credits.
+- Read [CONTRIBUTING.md](./CONTRIBUTING.md) for templates, security rules, and permanent in-app + web creator credits.
 
 ## Included Official Publishers (28 Total)
 

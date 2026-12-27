@@ -7,6 +7,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -71,6 +72,64 @@ function urlMatchesAllowedDomains(rawUrl, domains) {
   return domains.some((rule) => hostMatchesRule(parsed.hostname, rule));
 }
 
+const IPV4_RE = /^\d{1,3}(?:\.\d{1,3}){3}$/;
+
+function isValidHomepageUrl(raw) {
+  if (raw === undefined || raw === null || raw === '') return true;
+  if (typeof raw !== 'string') return false;
+  try {
+    const u = new URL(raw.trim());
+    if (u.protocol !== 'https:') return false;
+    if (u.username || u.password) return false;
+    const host = u.hostname.toLowerCase().replace(/\.+$/, '');
+    if (!host || !host.includes('.')) return false;
+    if (host === 'localhost' || host.endsWith('.localhost') || host.endsWith('.local') || host.endsWith('.internal')) {
+      return false;
+    }
+    if (host.startsWith('[') || host.includes(':') || IPV4_RE.test(host)) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function resolveContainedFile(dirPath, relFile) {
+  const resolved = path.resolve(dirPath, relFile);
+  const rel = path.relative(dirPath, resolved);
+  if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) {
+    return null;
+  }
+  return resolved;
+}
+
+function stripJsComments(src) {
+  return src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:\\])\/\/[^\n]*/g, '$1');
+}
+
+function scanOpenApiScriptSecurity(pluginName, relFile, src) {
+  // Parse-only check matching plugin-sandbox.js classic worker wrapper
+  try {
+    new vm.Script(`(async function(solomd) {\n${src}\n});`, { filename: `${pluginName}/${relFile}` });
+  } catch (err) {
+    fail(pluginName, `${relFile}: syntax error inside SoloMD sandbox wrapper (note: do not use export/import): ${err.message}`);
+  }
+
+  const code = stripJsComments(src);
+  if (/(?<![.\w$])eval\s*(?:\?\.)?\(/.test(code) || /(?<![.\w$])(?:new\s+)?Function\s*(?:\?\.)?\(/.test(code)) {
+    fail(pluginName, `${relFile}: dynamic code execution (eval / Function) is forbidden`);
+  }
+  if (
+    /(?<![.\w$])fetch\s*(?:\?\.)?\(/.test(code) ||
+    /\b(?:XMLHttpRequest|WebSocket|EventSource)\b/.test(code)
+  ) {
+    fail(pluginName, `${relFile}: direct network APIs are forbidden — use solomd.http.request()`);
+  }
+  // Reject hardcoded secret tokens (allows `${secret.foo}` placeholders)
+  if (/(?:sk-[A-Za-z0-9_-]{20,}|gh[ops]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16})/.test(code)) {
+    fail(pluginName, `${relFile}: appears to contain a hardcoded API secret — use \${secret.<key>} instead`);
+  }
+}
+
 let errors = 0;
 const seenIds = new Set();
 
@@ -115,6 +174,9 @@ for (const dirName of dirs) {
   }
   if (!m.name || typeof m.name !== 'string') fail(dirName, 'missing name');
   if (!m.version || !/^\d+\.\d+\.\d+/.test(m.version)) fail(dirName, `invalid semver version: ${m.version}`);
+  if (!isValidHomepageUrl(m.homepage)) {
+    fail(dirName, `invalid homepage URL (must be public https://): ${m.homepage}`);
+  }
 
   for (const cap of m.capabilities ?? []) {
     if (!ALLOWED_CAPS.has(cap)) fail(dirName, `unknown capability: ${cap}`);
@@ -150,8 +212,16 @@ for (const dirName of dirs) {
   for (const pub of m.publishers ?? []) {
     if (!pub.id || !pub.name) fail(dirName, 'publisher entry missing id or name');
     if (pub.transport === 'openapi') {
-      const entryFile = path.join(dirPath, pub.entry || 'main.js');
-      if (!fs.existsSync(entryFile)) fail(dirName, `missing openapi entry file: ${pub.entry || 'main.js'}`);
+      const entryRel = pub.entry || 'main.js';
+      const entryFile = resolveContainedFile(dirPath, entryRel);
+      if (!entryFile) {
+        fail(dirName, `openapi entry path escapes plugin directory: ${entryRel}`);
+      } else if (!fs.existsSync(entryFile)) {
+        fail(dirName, `missing openapi entry file: ${entryRel}`);
+      } else {
+        const src = fs.readFileSync(entryFile, 'utf8');
+        scanOpenApiScriptSecurity(dirName, entryRel, src);
+      }
       if (!caps.has('http:request')) {
         fail(dirName, 'openapi publisher must declare http:request capability');
       }
@@ -172,12 +242,17 @@ for (const dirName of dirs) {
       }
     }
     if (pub.flowEntry) {
-      const flowFile = path.join(dirPath, pub.flowEntry);
-      if (!fs.existsSync(flowFile)) {
+      const flowFile = resolveContainedFile(dirPath, pub.flowEntry);
+      if (!flowFile) {
+        fail(dirName, `flowEntry path escapes plugin directory: ${pub.flowEntry}`);
+      } else if (!fs.existsSync(flowFile)) {
         fail(dirName, `missing flowEntry file: ${pub.flowEntry}`);
       } else {
         try {
           const flow = JSON.parse(fs.readFileSync(flowFile, 'utf8'));
+          if (!flow.name || typeof flow.name !== 'string' || !flow.name.trim()) {
+            fail(dirName, `${pub.flowEntry}: missing required string "name" field (required by Rust UnzooFlowSpec)`);
+          }
           if (!flow.publishUrl) {
             fail(dirName, `${pub.flowEntry}: missing publishUrl`);
           } else if (!urlMatchesAllowedDomains(flow.publishUrl, domains)) {
@@ -193,6 +268,9 @@ for (const dirName of dirs) {
           for (const st of flow.steps ?? []) {
             if (!ALLOWED_FLOW_ACTIONS.has(st.action)) {
               fail(dirName, `${pub.flowEntry}: unsupported action "${st.action}" in step "${st.name}"`);
+            }
+            if (st.value !== undefined) {
+              fail(dirName, `${pub.flowEntry}: step "${st.name}" uses unsupported "value" key — use "field" (title|summary|html|markdown|content|tags) instead`);
             }
             if (st.action === 'navigate') {
               if (!st.url) {
@@ -223,8 +301,66 @@ for (const dirName of dirs) {
   console.log(`  ✓ ${m.id}@${m.version} (${m.name})`);
 }
 
+// Validate single-YAML Agent Skills under skills/
+const SKILLS_DIR = path.join(ROOT, 'skills');
+const ALLOWED_SKILL_TRIGGERS = new Set(['manual', 'on-save', 'on-tag-add', 'on-commit', 'schedule']);
+const seenSkillIds = new Set();
+let skillCount = 0;
+if (fs.existsSync(SKILLS_DIR)) {
+  const skillFiles = fs
+    .readdirSync(SKILLS_DIR)
+    .filter((f) => /\.ya?ml$/i.test(f))
+    .sort();
+  for (const file of skillFiles) {
+    skillCount += 1;
+    const slug = file.replace(/\.ya?ml$/i, '').replace(/^\d+-/, '');
+    const skillId = `solomd.skill.${slug}`;
+    if (seenSkillIds.has(skillId)) {
+      fail(`skills/${file}`, `duplicate skill id derived from filename: ${skillId}`);
+    } else {
+      seenSkillIds.add(skillId);
+    }
+    const raw = fs.readFileSync(path.join(SKILLS_DIR, file), 'utf8');
+    const getScalar = (key) => {
+      const m = new RegExp(`^${key}:\\s*(.+)$`, 'm').exec(raw);
+      if (!m) return '';
+      let v = m[1].trim();
+      if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+        return v.slice(1, -1).trim();
+      }
+      return v.replace(/\s+#.*$/, '').trim();
+    };
+    const name = getScalar('name');
+    const trigger = getScalar('trigger') || 'manual';
+    const writeCapStr = getScalar('write-cap');
+    if (!name) fail(`skills/${file}`, 'missing required "name:" field');
+    if (!ALLOWED_SKILL_TRIGGERS.has(trigger)) {
+      fail(`skills/${file}`, `unsupported trigger "${trigger}"`);
+    }
+    const promptMatch = /^prompt:\s*(.*)$/m.exec(raw);
+    if (!promptMatch) {
+      fail(`skills/${file}`, 'missing required "prompt:" section');
+    } else {
+      const rest = raw.slice(promptMatch.index + promptMatch[0].length);
+      const inlinePrompt = promptMatch[1].replace(/^[|>][-+]?\s*/, '').trim();
+      const indentedLines = rest
+        .split(/\r?\n/)
+        .filter((l) => /^\s+\S/.test(l));
+      if (!inlinePrompt && indentedLines.length === 0) {
+        fail(`skills/${file}`, 'prompt section must not be empty');
+      }
+    }
+    if (writeCapStr) {
+      const n = Number(writeCapStr);
+      if (!Number.isInteger(n) || n < 0 || n > 25) {
+        fail(`skills/${file}`, `write-cap (${writeCapStr}) must be an integer between 0 and 25`);
+      }
+    }
+  }
+}
+
 if (errors > 0) {
   console.error(`\nValidation failed with ${errors} error(s).`);
   process.exit(1);
 }
-console.log(`\n✅ All ${dirs.length} plugin(s) validated cleanly.`);
+console.log(`\n✅ All ${dirs.length} plugin(s) and ${skillCount} skill(s) validated cleanly.`);
