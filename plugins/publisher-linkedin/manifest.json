@@ -1,0 +1,40 @@
+{
+  "manifestVersion": 2,
+  "id": "solomd.publisher.linkedin",
+  "name": "LinkedIn 发布器 (Unzoo)",
+  "version": "1.0.0",
+  "author": "SoloMD Official",
+  "description": "Pre-fill LinkedIn feed posts (up to 3,000 chars) via Unzoo Browser using your real session. Draft mode stops in the Share dialog before posting (falls back to clipboard when Unzoo is off).",
+  "category": "publisher",
+  "minAppVersion": "5.7.0",
+  "requiresUnzoo": true,
+  "capabilities": [
+    "doc:read",
+    "frontmatter:read",
+    "frontmatter:write",
+    "unzoo:invoke",
+    "ui:progress",
+    "ui:toast"
+  ],
+  "permissions": {
+    "allowedDomains": ["www.linkedin.com", "linkedin.com"],
+    "allowedUnzooPlugins": []
+  },
+  "config": {
+    "fields": []
+  },
+  "publishers": [
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "description": "Unzoo Flow · Pre-fill Feed Post (up to 3,000 chars, Draft-Safe)",
+      "transport": "unzoo-flow",
+      "flowEntry": "flows/linkedin.flow.json",
+      "supportsDraft": true,
+      "supportsUpdate": false,
+      "supportsPlatformImageUpload": false,
+      "contentFormat": "plainText",
+      "publishUrl": "https://www.linkedin.com/feed/?shareActive=true"
+    }
+  ]
+}

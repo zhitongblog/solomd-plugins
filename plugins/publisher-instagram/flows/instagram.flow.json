@@ -1,0 +1,140 @@
+{
+  "name": "instagram",
+  "displayName": "Instagram (INS)",
+  "publishUrl": "https://www.instagram.com/",
+  "loginCheck": {
+    "method": "selector_exists",
+    "pattern": "login",
+    "selector": "form#loginForm, input[name='username'], input[name='password'], a[href*='/accounts/login']",
+    "message": "SoloMD + Unzoo: Please sign in to Instagram in this window — SoloMD will open the Create composer and attach your images automatically...",
+    "waitSeconds": 180
+  },
+  "imageRequired": true,
+  "steps": [
+    {
+      "name": "wait_create_button",
+      "action": "wait_for_selector",
+      "selector": "a:has(svg[aria-label='New post'])",
+      "fallbackSelectors": [
+        "div[role='button']:has(svg[aria-label='New post'])",
+        "a:has(svg[aria-label='新帖子'])",
+        "div[role='button']:has(svg[aria-label='新帖子'])",
+        "a:has(svg[aria-label='Create'])",
+        "div[role='button']:has(svg[aria-label='Create'])",
+        "a:has(svg[aria-label='创建'])",
+        "div[role='button']:has(svg[aria-label='创建'])"
+      ],
+      "timeoutMs": 15000
+    },
+    {
+      "name": "open_create_modal",
+      "action": "click_selector",
+      "selector": "a:has(svg[aria-label='New post'])",
+      "fallbackSelectors": [
+        "div[role='button']:has(svg[aria-label='New post'])",
+        "a:has(svg[aria-label='新帖子'])",
+        "div[role='button']:has(svg[aria-label='新帖子'])",
+        "a:has(svg[aria-label='Create'])",
+        "div[role='button']:has(svg[aria-label='Create'])",
+        "a:has(svg[aria-label='创建'])",
+        "div[role='button']:has(svg[aria-label='创建'])"
+      ],
+      "useRealClick": true,
+      "waitAfter": 1200
+    },
+    {
+      "name": "click_post_submenu",
+      "action": "click_selector",
+      "selector": "a[role='link']:has(svg[aria-label='Post'])",
+      "fallbackSelectors": [
+        "div[role='menuitem']:has(svg[aria-label='Post'])",
+        "div[role='button']:has(svg[aria-label='Post'])",
+        "a[role='link']:has(svg[aria-label='帖子'])",
+        "div[role='menuitem']:has(svg[aria-label='帖子'])",
+        "div[role='button']:has(svg[aria-label='帖子'])"
+      ],
+      "useRealClick": true,
+      "optional": true,
+      "waitAfter": 800
+    },
+    {
+      "name": "wait_file_input",
+      "action": "wait_for_selector",
+      "selector": "div[role='dialog'] form input[type='file'][accept*='image']",
+      "fallbackSelectors": [
+        "div[role='dialog'] input[type='file'][accept*='image']",
+        "div[role='dialog'] input[type='file']"
+      ],
+      "timeoutMs": 12000
+    },
+    {
+      "name": "upload_images",
+      "action": "upload_file",
+      "selector": "div[role='dialog'] form input[type='file'][accept*='image']",
+      "fallbackSelectors": [
+        "div[role='dialog'] input[type='file'][accept*='image']",
+        "div[role='dialog'] input[type='file']"
+      ],
+      "waitAfter": 2500
+    },
+    {
+      "name": "next_from_crop_en",
+      "action": "click_text",
+      "text": "Next",
+      "useRealClick": true,
+      "optional": true,
+      "waitAfter": 1200
+    },
+    {
+      "name": "next_from_crop_zh",
+      "action": "click_text",
+      "text": "继续",
+      "useRealClick": true,
+      "optional": true,
+      "waitAfter": 1200
+    },
+    {
+      "name": "next_from_filter_en",
+      "action": "click_text",
+      "text": "Next",
+      "useRealClick": true,
+      "optional": true,
+      "waitAfter": 1200
+    },
+    {
+      "name": "next_from_filter_zh",
+      "action": "click_text",
+      "text": "继续",
+      "useRealClick": true,
+      "optional": true,
+      "waitAfter": 1200
+    },
+    {
+      "name": "wait_caption_box",
+      "action": "wait_for_selector",
+      "selector": "div[role='dialog'] div[aria-label='Write a caption...'][contenteditable='true']",
+      "fallbackSelectors": [
+        "div[role='dialog'] div[aria-label*='caption'][contenteditable='true']",
+        "div[role='dialog'] div[aria-label*='说明'][contenteditable='true']",
+        "div[role='dialog'] div[role='textbox'][contenteditable='true']",
+        "div[role='dialog'] textarea[aria-label*='caption']"
+      ],
+      "timeoutMs": 12000
+    },
+    {
+      "name": "input_caption",
+      "action": "set_contenteditable",
+      "selector": "div[role='dialog'] div[aria-label='Write a caption...'][contenteditable='true']",
+      "fallbackSelectors": [
+        "div[role='dialog'] div[aria-label*='caption'][contenteditable='true']",
+        "div[role='dialog'] div[aria-label*='说明'][contenteditable='true']",
+        "div[role='dialog'] div[role='textbox'][contenteditable='true']",
+        "div[role='dialog'] textarea[aria-label*='caption']"
+      ],
+      "field": "plainText",
+      "format": "text",
+      "maxLength": 2200,
+      "waitAfter": 1000
+    }
+  ]
+}

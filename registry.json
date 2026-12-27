@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-26T09:57:33.587Z",
+  "updatedAt": "2026-12-27T01:14:53.664Z",
   "plugins": [
     {
       "id": "solomd.publisher.bluesky",
@@ -170,6 +170,31 @@
       "minAppVersion": "5.7.0"
     },
     {
+      "id": "solomd.publisher.instagram",
+      "name": "Instagram (INS) 发布器 (Unzoo)",
+      "version": "1.0.0",
+      "author": "SoloMD Official",
+      "description": "Upload local images and pre-fill Instagram post captions (up to 2,200 chars) via Unzoo Browser using your real session. Always stops on the final preview modal so you can adjust crop, tags, and location before clicking Share.",
+      "category": "publisher",
+      "requiresUnzoo": true,
+      "capabilities": [
+        "doc:read",
+        "frontmatter:read",
+        "frontmatter:write",
+        "assets:read",
+        "unzoo:invoke",
+        "ui:progress",
+        "ui:toast"
+      ],
+      "allowedDomains": [
+        "www.instagram.com",
+        "instagram.com"
+      ],
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.instagram-1.0.0.solomd-plugin",
+      "sha256": "b0fa50d4df09202e16d3309148417e79c5dd2a81a15d76b8c780cbfa9ccde027",
+      "minAppVersion": "5.7.0"
+    },
+    {
       "id": "solomd.publisher.juejin",
       "name": "稀土掘金发布器 (Juejin · Unzoo)",
       "version": "1.0.0",
@@ -191,6 +216,30 @@
       "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.juejin-1.0.0.solomd-plugin",
       "sha256": "a9c6b5cf90f63d0ce0041d68fbcb7e950acb12e780c55ff967f7de4584292e4c",
       "minAppVersion": "5.6.8"
+    },
+    {
+      "id": "solomd.publisher.linkedin",
+      "name": "LinkedIn 发布器 (Unzoo)",
+      "version": "1.0.0",
+      "author": "SoloMD Official",
+      "description": "Pre-fill LinkedIn feed posts (up to 3,000 chars) via Unzoo Browser using your real session. Draft mode stops in the Share dialog before posting (falls back to clipboard when Unzoo is off).",
+      "category": "publisher",
+      "requiresUnzoo": true,
+      "capabilities": [
+        "doc:read",
+        "frontmatter:read",
+        "frontmatter:write",
+        "unzoo:invoke",
+        "ui:progress",
+        "ui:toast"
+      ],
+      "allowedDomains": [
+        "www.linkedin.com",
+        "linkedin.com"
+      ],
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.linkedin-1.0.0.solomd-plugin",
+      "sha256": "dcc7820463b91416615e0bb50989cf1f1c8db0910e35d411ab664950662a0651",
+      "minAppVersion": "5.7.0"
     },
     {
       "id": "solomd.publisher.mastodon",
@@ -294,6 +343,33 @@
       ],
       "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.substack-1.0.0.solomd-plugin",
       "sha256": "cf560448cd75113821bdb43abc598df4e30735b97d54872001f287efc95a1ac4",
+      "minAppVersion": "5.7.0"
+    },
+    {
+      "id": "solomd.publisher.threads",
+      "name": "Threads 发布器 (Unzoo)",
+      "version": "1.0.0",
+      "author": "SoloMD Official",
+      "description": "Pre-fill Threads posts (500-char limit) with local image uploads via Unzoo Browser using your real session. Always stops in the composer modal so you can review and click Post manually (falls back to clipboard when Unzoo is off).",
+      "category": "publisher",
+      "requiresUnzoo": true,
+      "capabilities": [
+        "doc:read",
+        "frontmatter:read",
+        "frontmatter:write",
+        "assets:read",
+        "unzoo:invoke",
+        "ui:progress",
+        "ui:toast"
+      ],
+      "allowedDomains": [
+        "www.threads.com",
+        "threads.com",
+        "www.threads.net",
+        "threads.net"
+      ],
+      "downloadUrl": "https://solomd-plugins.pages.dev/packages/solomd.publisher.threads-1.0.0.solomd-plugin",
+      "sha256": "9879dac5abcac91fb8704f9c289f9c54706dda71367c00e7df9928b7ca7184f6",
       "minAppVersion": "5.7.0"
     },
     {

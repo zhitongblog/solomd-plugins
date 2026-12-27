@@ -1,0 +1,50 @@
+{
+  "name": "linkedin",
+  "displayName": "LinkedIn",
+  "publishUrl": "https://www.linkedin.com/feed/?shareActive=true",
+  "loginCheck": {
+    "method": "selector_exists",
+    "pattern": "login",
+    "selector": "input#username, input#session_key, input[name='session_key'], form.login__form, .authwall-join-form, form#captcha-internal",
+    "message": "SoloMD + Unzoo: Please sign in to LinkedIn in this window — SoloMD will automatically fill your post draft once signed in...",
+    "waitSeconds": 180
+  },
+  "imageRequired": false,
+  "steps": [
+    {
+      "name": "wait_editor",
+      "action": "wait_for_selector",
+      "selector": "div[role='dialog'] div.ql-editor[contenteditable='true']",
+      "fallbackSelectors": [
+        "div[role='dialog'] div[role='textbox'][aria-label*='Text editor']",
+        "div[role='dialog'] div[role='textbox'][contenteditable='true']"
+      ],
+      "timeoutMs": 15000
+    },
+    {
+      "name": "input_post",
+      "action": "set_contenteditable",
+      "selector": "div[role='dialog'] div.ql-editor[contenteditable='true']",
+      "fallbackSelectors": [
+        "div[role='dialog'] div[role='textbox'][aria-label*='Text editor']",
+        "div[role='dialog'] div[role='textbox'][contenteditable='true']"
+      ],
+      "field": "plainText",
+      "format": "html_paragraphs",
+      "maxLength": 3000,
+      "waitAfter": 1000
+    },
+    {
+      "name": "publish",
+      "action": "click_selector",
+      "selector": "div[role='dialog'] button.share-actions__primary-action",
+      "fallbackSelectors": [
+        "div[role='dialog'] button[aria-label='Post']",
+        "div[role='dialog'] .share-box_actions button.artdeco-button--primary"
+      ],
+      "useRealClick": true,
+      "confirm": true,
+      "waitAfter": 3000
+    }
+  ]
+}

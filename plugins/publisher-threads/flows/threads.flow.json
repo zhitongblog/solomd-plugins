@@ -1,0 +1,82 @@
+{
+  "name": "threads",
+  "displayName": "Threads",
+  "publishUrl": "https://www.threads.com/",
+  "loginCheck": {
+    "method": "selector_exists",
+    "pattern": "login",
+    "selector": "a[href*='/login'], input[autocomplete='username'], input[type='password']",
+    "message": "SoloMD + Unzoo: Please sign in to Threads in this window — SoloMD will automatically open the composer and fill your post...",
+    "waitSeconds": 180
+  },
+  "imageRequired": false,
+  "steps": [
+    {
+      "name": "wait_create_button",
+      "action": "wait_for_selector",
+      "selector": "a:has(svg[aria-label='Create'])",
+      "fallbackSelectors": [
+        "div[role='button']:has(svg[aria-label='Create'])",
+        "a:has(svg[aria-label='新建'])",
+        "div[role='button']:has(svg[aria-label='新建'])",
+        "a:has(svg[aria-label='发帖'])",
+        "div[role='button']:has(svg[aria-label='发帖'])",
+        "[data-lexical-editor='true'][contenteditable='true']"
+      ],
+      "timeoutMs": 15000
+    },
+    {
+      "name": "open_composer",
+      "action": "click_selector",
+      "selector": "a:has(svg[aria-label='Create'])",
+      "fallbackSelectors": [
+        "div[role='button']:has(svg[aria-label='Create'])",
+        "a:has(svg[aria-label='新建'])",
+        "div[role='button']:has(svg[aria-label='新建'])",
+        "a:has(svg[aria-label='发帖'])",
+        "div[role='button']:has(svg[aria-label='发帖'])"
+      ],
+      "useRealClick": true,
+      "optional": true,
+      "waitAfter": 1200
+    },
+    {
+      "name": "wait_editor",
+      "action": "wait_for_selector",
+      "selector": "div[role='dialog'] div[role='textbox'][contenteditable='true']",
+      "fallbackSelectors": [
+        "div[role='dialog'] [data-lexical-editor='true'][contenteditable='true']",
+        "[data-lexical-editor='true'][contenteditable='true']",
+        "div[role='textbox'][aria-placeholder*='thread'][contenteditable='true']",
+        "div[role='textbox'][aria-placeholder*='new'][contenteditable='true']"
+      ],
+      "timeoutMs": 15000
+    },
+    {
+      "name": "upload_images",
+      "action": "upload_file",
+      "selector": "div[role='dialog'] input[type='file'][accept*='image']",
+      "fallbackSelectors": [
+        "div[role='dialog'] input[type='file']",
+        "input[type='file'][accept*='image']"
+      ],
+      "optional": true,
+      "waitAfter": 2500
+    },
+    {
+      "name": "input_post",
+      "action": "set_contenteditable",
+      "selector": "div[role='dialog'] div[role='textbox'][contenteditable='true']",
+      "fallbackSelectors": [
+        "div[role='dialog'] [data-lexical-editor='true'][contenteditable='true']",
+        "[data-lexical-editor='true'][contenteditable='true']",
+        "div[role='textbox'][aria-placeholder*='thread'][contenteditable='true']",
+        "div[role='textbox'][aria-placeholder*='new'][contenteditable='true']"
+      ],
+      "field": "plainText",
+      "format": "text",
+      "maxLength": 500,
+      "waitAfter": 1000
+    }
+  ]
+}

@@ -13,9 +13,9 @@ Official & community **Plugins + Agent Skills** repository for **SoloMD** (v5.7+
 - **Submit a Plugin (publisher / workflow / tool):** [Open Plugin Submission Form](https://github.com/zhitongblog/solomd-plugins/issues/new?template=submit-plugin.yml) or PR into `plugins/`
 - Read [CONTRIBUTING.md](./CONTRIBUTING.md) for templates, security rules, and creator credits.
 
-## Included Official Publishers (18 Total)
+## Included Official Publishers (21 Total)
 
-### Global / Overseas Platforms (10)
+### Global / Overseas Platforms (13)
 
 | Plugin ID | Platform | Channel | Highlights |
 |---|---|---|---|
@@ -24,6 +24,9 @@ Official & community **Plugins + Agent Skills** repository for **SoloMD** (v5.7+
 | `solomd.publisher.bluesky` | Bluesky | OpenAPI (AT Protocol) | App Password in OS Keychain, auto numbered thread split + up to 4 local image uploads, safe Draft preview |
 | `solomd.publisher.mastodon` | Mastodon | OpenAPI (REST API) | Multi-instance allowlist, auto numbered thread split + local media uploads, private direct Draft mode |
 | `solomd.publisher.x` | X (Twitter) | Unzoo Flow (+ Fallback) | Pre-fills post + uploads local images using real X session; Draft mode stops before posting |
+| `solomd.publisher.instagram` | Instagram (INS) | Unzoo Flow (+ Fallback) | Uploads local images + pre-fills caption (2,200-char cap) using real IG session; stops on final preview for manual Share |
+| `solomd.publisher.threads` | Threads | Unzoo Flow (+ Fallback) | Pre-fills 500-char post + local images using real Threads session; stops in composer for manual Post |
+| `solomd.publisher.linkedin` | LinkedIn | Unzoo Flow (+ Fallback) | Pre-fills Feed Post (3,000-char cap) in Share dialog; Draft mode stops before posting |
 | `solomd.publisher.substack` | Substack | Unzoo Flow (+ Fallback) | Auto-fills Title, Subtitle & rich HTML body into Substack Draft (never auto-publishes) |
 | `solomd.publisher.medium` | Medium | Unzoo Flow (+ Fallback) | Auto-fills Title & rich HTML body into Medium story draft (no legacy API token needed) |
 | `solomd.publisher.ghost` | Ghost | Unzoo Flow (+ Fallback) | Auto-fills Title & HTML into Ghost(Pro) Koenig/Lexical draft (`*.ghost.io`) |
